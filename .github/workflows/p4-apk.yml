@@ -1,0 +1,41 @@
+name: P4 APK
+
+on:
+  push:
+    branches: [p4]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-gradle
+
+      - name: Build generic debug APK
+        run: ./gradlew :app:assembleGenericDebug
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/generic/debug/*.apk "p4-todo-${{ github.run_number }}.apk"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: p4-todo-${{ github.run_number }}
+          path: p4-todo-${{ github.run_number }}.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "p4-build-${{ github.run_number }}"
+          "p4-todo-${{ github.run_number }}.apk"
+          --repo "${{ github.repository }}"
+          --target "${{ github.sha }}"
+          --title "P4 To Do build ${{ github.run_number }}"
+          --notes "Automatic build of the p4 branch."
+          --prerelease

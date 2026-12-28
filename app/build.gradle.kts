@@ -62,6 +62,13 @@ android {
     }
 
     signingConfigs {
+        // p4 fork: fixed debug key so every CI build installs over the previous one
+        getByName("debug") {
+            storeFile = file("p4-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val tasksKeyAlias: String? by project
             val tasksStoreFile: String? by project
