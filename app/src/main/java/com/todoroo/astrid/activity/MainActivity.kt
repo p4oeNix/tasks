@@ -277,6 +277,11 @@ class MainActivity : AppCompatActivity() {
                         val isImporting = importState !is ImportTasksViewModel.ImportState.Idle
                         LaunchedEffect(needsCloudOnboarding, hasAccount, isImporting) {
                             Timber.d("hasAccount=$hasAccount isImporting=$isImporting needsCloudOnboarding=$needsCloudOnboarding")
+                            if (hasAccount == false && !isImporting) {
+                                // p4 fork: no welcome screen, tasks always live on the device
+                                caldavDao.newLocalAccount()
+                                return@LaunchedEffect
+                            }
                             val routing =
                                 viewModel.routeOnboarding(hasAccount, needsCloudOnboarding, isImporting)
                             when (val navigation = routing.navigation) {

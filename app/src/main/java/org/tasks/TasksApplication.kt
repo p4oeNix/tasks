@@ -84,10 +84,25 @@ class TasksApplication : Application(), Configuration.Provider {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    // p4 fork: Russian unless another language was picked in the app or system settings
+    private fun applyDefaultLanguage() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            val localeManager = getSystemService(android.app.LocaleManager::class.java) ?: return
+            if (localeManager.applicationLocales.isEmpty) {
+                localeManager.applicationLocales = android.os.LocaleList.forLanguageTags("ru")
+            }
+        } else if (androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().isEmpty) {
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                androidx.core.os.LocaleListCompat.forLanguageTags("ru")
+            )
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(foregroundActivity)
         startKoinOverHilt()
+        applyDefaultLanguage()
         syncComposeResourceLocale()
         buildSetup.setup()
         val defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()

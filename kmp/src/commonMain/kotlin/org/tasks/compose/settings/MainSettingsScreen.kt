@@ -124,77 +124,7 @@ fun MainSettingsScreen(
     ) {
         Spacer(modifier = Modifier.height(SettingsContentPadding))
 
-        // Pro/tasks.org card
-        if (proCardState != null) {
-            AccountSettingsCard(
-                state = proCardState,
-                onClick = onProCardClick,
-                modifier = Modifier.padding(horizontal = SettingsContentPadding),
-                environmentLabel = environmentLabel,
-            )
-            Spacer(modifier = Modifier.height(SettingsContentPadding))
-        }
-
-        // Accounts card group
-        val hasTasksOrg = proCardState is ProCardState.TasksOrgAccount
-        if (accounts.isNotEmpty() || !hasTasksOrg) {
-            val totalAccountItems = accounts.size + if (!hasTasksOrg) 1 else 0
-            Column(
-                modifier = Modifier.padding(horizontal = SettingsContentPadding),
-                verticalArrangement = Arrangement.spacedBy(SettingsCardGap),
-            ) {
-                accounts.forEachIndexed { index, account ->
-                    SettingsItemCard(
-                        position = CardPosition.forIndex(index, totalAccountItems),
-                    ) {
-                        AccountRow(
-                            account = account,
-                            onClick = { onAccountClick(account) },
-                        )
-                    }
-                }
-                if (!hasTasksOrg) {
-                    SettingsItemCard(
-                        position = if (accounts.isEmpty()) CardPosition.Only else CardPosition.Last,
-                    ) {
-                        PreferenceRow(
-                            title = stringResource(Res.string.add_account),
-                            icon = TasksIcons.ADD,
-                            onClick = onAddAccountClick
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(SettingsContentPadding))
-        }
-
-        Column(
-            modifier = Modifier.padding(horizontal = SettingsContentPadding),
-            verticalArrangement = Arrangement.spacedBy(SettingsCardGap),
-        ) {
-            if (showDesktopLinking) {
-                SettingsItemCard(position = CardPosition.First) {
-                    PreferenceRow(
-                        title = stringResource(Res.string.link_desktop),
-                        summary = stringResource(Res.string.link_desktop_description),
-                        icon = TasksIcons.LAPTOP,
-                        onClick = onLinkDesktopClick,
-                    )
-                }
-            }
-            SettingsItemCard(
-                position = if (showDesktopLinking) CardPosition.Last else CardPosition.Only,
-            ) {
-                PreferenceRow(
-                    title = stringResource(Res.string.works_with_tasks),
-                    summary = stringResource(Res.string.works_with_tasks_description),
-                    icon = TasksIcons.EXTENSION,
-                    onClick = { onSettingsClick(SettingsDestination.WorksWith) },
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(SettingsContentPadding))
-
+        // p4 fork: pro card, accounts and integrations removed
         SettingsCategories(
             showBackupWarning = showBackupWarning,
             showWidgets = showWidgets,
@@ -310,15 +240,6 @@ fun SettingsCategories(
                 )
             }
         }
-        if (showMcpServer) {
-            SettingsItemCard(position = CardPosition.Middle) {
-                PreferenceRow(
-                    title = stringResource(Res.string.mcp_server),
-                    icon = TasksIcons.TERMINAL,
-                    onClick = { onSettingsClick(SettingsDestination.McpServer) }
-                )
-            }
-        }
         SettingsItemCard(position = CardPosition.Last) {
             PreferenceRow(
                 title = stringResource(Res.string.preferences_advanced),
@@ -330,32 +251,6 @@ fun SettingsCategories(
 
     Spacer(modifier = Modifier.height(SettingsContentPadding))
 
-    // About card group
-    Column(
-        modifier = Modifier.padding(horizontal = SettingsContentPadding),
-        verticalArrangement = Arrangement.spacedBy(SettingsCardGap),
-    ) {
-        SettingsItemCard(
-            position = if (isDebug) CardPosition.First else CardPosition.Only,
-        ) {
-            PreferenceRow(
-                title = stringResource(Res.string.about),
-                icon = TasksIcons.INFO,
-                onClick = { onSettingsClick(SettingsDestination.HelpAndFeedback) }
-            )
-        }
-        if (isDebug) {
-            SettingsItemCard(position = CardPosition.Last) {
-                PreferenceRow(
-                    title = stringResource(Res.string.debug),
-                    icon = TasksIcons.BUG_REPORT,
-                    onClick = { onSettingsClick(SettingsDestination.Debug) }
-                )
-            }
-        }
-    }
-
-    Spacer(modifier = Modifier.height(SettingsContentPadding))
 }
 
 @Composable
