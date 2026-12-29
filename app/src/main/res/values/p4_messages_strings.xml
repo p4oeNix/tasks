@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- p4 fork: the bell with important messages -->
+<resources>
+    <string name="p4_messages_title">Important messages</string>
+    <string name="p4_messages_allow">Allow</string>
+    <string name="p4_messages_hide">Hide</string>
+    <string name="p4_messages_none">Everything is fine, no new messages.</string>
+    <string name="p4_messages_notifications">Task reminders will not come</string>
+    <string name="p4_messages_notifications_text">Notifications for to do [p4] are blocked in Android.</string>
+    <string name="p4_messages_alarms">No permission for exact reminders</string>
+    <string name="p4_messages_alarms_text">Without it the app will not remind you of your tasks.</string>
+    <string name="p4_messages_drive_login">Sign in to Google Drive</string>
+    <string name="p4_messages_drive_login_text">Google asks you to allow the access again, no backups are being made.</string>
+    <plurals name="p4_messages_count">
+        <item quantity="one">%1$d important message</item>
+        <item quantity="other">%1$d important messages</item>
+    </plurals>
+</resources>

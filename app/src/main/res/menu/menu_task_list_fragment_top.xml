@@ -11,6 +11,12 @@
     app:showAsAction="always" />
 
   <item
+    android:id="@+id/menu_bell"
+    android:title="@string/p4_messages_title"
+    app:actionLayout="@layout/p4_bell"
+    app:showAsAction="always" />
+
+  <item
     android:id="@+id/menu_clear_completed"
     android:title="@string/gtasks_GTA_clear_completed"
     app:showAsAction="never" />

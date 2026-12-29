@@ -284,11 +284,18 @@ class DriveCopies @Inject constructor(
         warnIfStale()
     }
 
-    private fun warnIfStale() {
+    /** Whether the automatic copies have been failing for days. */
+    fun isStale(): Boolean {
         val now = currentTimeMillis()
         val state = read()
         val last = maxOf(prefs.getLong(LAST_AUTO, 0), prefs.getLong(AUTO_SINCE, now))
-        if (now - last > (state.days + 2) * DAY_MS && now - prefs.getLong(STALE_WARNING, 0) > DAY_MS) {
+        return state.account != null && state.automatic && now - last > (state.days + 2) * DAY_MS
+    }
+
+    private fun warnIfStale() {
+        val now = currentTimeMillis()
+        val state = read()
+        if (isStale() && now - prefs.getLong(STALE_WARNING, 0) > DAY_MS) {
             prefs.edit { putLong(STALE_WARNING, now) }
             notifyProblem(state.problem ?: DriveProblem.NETWORK)
         }

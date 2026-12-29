@@ -21,6 +21,9 @@ import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import org.tasks.p4.messages.ImportantMessages
+import android.widget.TextView
+import android.widget.ImageView
 import android.view.ViewGroup
 import android.view.ViewGroup.LAYOUT_DIRECTION_LTR
 import androidx.activity.result.contract.ActivityResultContracts
@@ -216,6 +219,7 @@ class TaskListFragment : Fragment(), OnRefreshListener, Toolbar.OnMenuItemClickL
     @Inject lateinit var database: Database
     @Inject lateinit var theme: Theme
     @Inject lateinit var tasksAccountDataRepository: TasksAccountDataRepository
+    @Inject lateinit var importantMessages: ImportantMessages
 
     private val listViewModel: TaskListViewModel by viewModels()
     private val mainViewModel: MainActivityViewModel by activityViewModels()
@@ -435,6 +439,7 @@ class TaskListFragment : Fragment(), OnRefreshListener, Toolbar.OnMenuItemClickL
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewHolderFactory.dateFormatter = DateFormatter.create(requireContext().is24HourFormat)
                 listViewModel.updateBannerState()
+                launch { importantMessages.messages.collect { updateBell(it.size) } }
                 launch {
                     listViewModel.banner.collect { banner ->
                         val wasAtTop = !recyclerView.canScrollVertically(-1)
@@ -735,6 +740,7 @@ class TaskListFragment : Fragment(), OnRefreshListener, Toolbar.OnMenuItemClickL
             val board = menu.findItem(R.id.menu_board).setVisible(true)
             lifecycleScope.launch { board.title = getString(Res.string.board) }
         }
+        updateBell(importantMessages.messages.value.size)
         val collapse = menu.findItem(R.id.menu_collapse_subtasks)
         val expand = menu.findItem(R.id.menu_expand_subtasks)
         if (!filter.supportsSubtasks() || taskAdapter.supportsAstridSorting()) {
@@ -747,6 +753,22 @@ class TaskListFragment : Fragment(), OnRefreshListener, Toolbar.OnMenuItemClickL
             }
         }
         menu.findItem(R.id.menu_clear_completed).isVisible = filter.isWritable
+    }
+
+    /** p4 fork: the bell is always there, the number only when there are important messages. */
+    private fun updateBell(count: Int) {
+        val bell = binding.toolbar.menu.findItem(R.id.menu_bell)?.actionView ?: return
+        bell.findViewById<ImageView>(R.id.bell_icon).imageTintList = ColorStateList.valueOf(
+            MaterialColors.getColor(binding.toolbar, com.google.android.material.R.attr.colorOnSurface)
+        )
+        bell.findViewById<TextView>(R.id.bell_count).apply {
+            text = count.toString()
+            isVisible = count > 0
+        }
+        bell.contentDescription =
+            if (count == 0) getString(R.string.p4_messages_title)
+            else resources.getQuantityString(R.plurals.p4_messages_count, count, count)
+        bell.setOnClickListener { startActivity(ImportantMessages.openIntent(requireContext())) }
     }
 
     private fun setupBottomAppBarMenu() {

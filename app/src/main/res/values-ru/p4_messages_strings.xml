@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- p4 fork: the bell with important messages -->
+<resources>
+    <string name="p4_messages_title">Важные сообщения</string>
+    <string name="p4_messages_allow">Разрешить</string>
+    <string name="p4_messages_hide">Скрыть</string>
+    <string name="p4_messages_none">Всё в порядке, новых сообщений нет.</string>
+    <string name="p4_messages_notifications">Напоминания о делах не придут</string>
+    <string name="p4_messages_notifications_text">В Android запрещены уведомления для to do [p4].</string>
+    <string name="p4_messages_alarms">Нет разрешения на точные напоминания</string>
+    <string name="p4_messages_alarms_text">Пока его нет, приложение не напомнит о делах.</string>
+    <string name="p4_messages_drive_login">Нужен вход в Google Drive</string>
+    <string name="p4_messages_drive_login_text">Google просит заново разрешить доступ, копии не делаются.</string>
+    <plurals name="p4_messages_count">
+        <item quantity="one">%1$d важное сообщение</item>
+        <item quantity="few">%1$d важных сообщения</item>
+        <item quantity="many">%1$d важных сообщений</item>
+        <item quantity="other">%1$d важного сообщения</item>
+    </plurals>
+</resources>
