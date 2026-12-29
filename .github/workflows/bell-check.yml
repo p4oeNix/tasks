@@ -1,0 +1,40 @@
+name: Bell check on emulator
+on:
+  push:
+    branches: [bell-check]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-gradle
+      - run: |
+          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.999/' version.properties
+          mkdir fake
+          python3 ci/use_fake_drive.py
+          ./gradlew :app:assembleGenericDebug
+          cp app/build/outputs/apk/generic/debug/*.apk fake/
+          (nohup python3 ci/fake_drive.py > fake.log 2>&1 &)
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash ci/bell_check.sh 2>&1 | tee shots.log; mkdir -p shots; cp shots.log shots/log.txt; cp fake.log shots/ || true
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shots; cd shots && git init -q -b bell-check-shots && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" bell-check-shots
+      - if: always()
+        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*MessageLogTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
+
