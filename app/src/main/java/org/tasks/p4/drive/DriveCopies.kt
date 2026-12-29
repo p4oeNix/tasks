@@ -64,6 +64,8 @@ class DriveCopies @Inject constructor(
         /** Number of copies on Google Drive when it was last read, or -1. */
         val count: Int,
         val problem: DriveProblem?,
+        /** When the last copy failed, or 0 if it was successful. */
+        val failedAt: Long,
         /** Share of the file that was sent, or null if no copy is being made. */
         val percent: Int? = null,
     )
@@ -81,6 +83,7 @@ class DriveCopies @Inject constructor(
         last = prefs.getLong(LAST, 0),
         count = prefs.getInt(COUNT, -1),
         problem = prefs.getString(PROBLEM, null)?.let { name -> DriveProblem.entries.find { it.name == name } },
+        failedAt = prefs.getLong(FAILED_AT, 0),
         percent = percent,
     )
 
@@ -92,6 +95,7 @@ class DriveCopies @Inject constructor(
         prefs.edit {
             putString(ACCOUNT, account)
             remove(PROBLEM)
+            remove(FAILED_AT)
             if (changed) {
                 // Nothing has been saved to this account yet.
                 remove(LAST)
@@ -108,7 +112,7 @@ class DriveCopies @Inject constructor(
     /** Forgets the account. The copies stay on Google Drive. */
     fun disconnect() {
         prefs.edit {
-            listOf(ACCOUNT, PROBLEM, LAST, LAST_AUTO, COUNT).forEach { remove(it) }
+            listOf(ACCOUNT, PROBLEM, FAILED_AT, LAST, LAST_AUTO, COUNT).forEach { remove(it) }
         }
         refresh()
         schedule()
@@ -169,6 +173,7 @@ class DriveCopies @Inject constructor(
                     putLong(LAST, time)
                     if (automatic) putLong(LAST_AUTO, time)
                     remove(PROBLEM)
+                    remove(FAILED_AT)
                     remove(STALE_WARNING)
                 }
                 if (!automatic || prefs.getBoolean(REPORT, true)) {
@@ -183,7 +188,10 @@ class DriveCopies @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 val problem = problem(e)
-                prefs.edit { putString(PROBLEM, problem.name) }
+                prefs.edit {
+                    putString(PROBLEM, problem.name)
+                    putLong(FAILED_AT, currentTimeMillis())
+                }
                 // Without a connection the automatic copy is simply attempted again.
                 if (!automatic || problem != DriveProblem.NETWORK) notifyProblem(problem)
                 problem
@@ -378,6 +386,7 @@ class DriveCopies @Inject constructor(
         private const val LAST_AUTO = "last_auto"
         private const val COUNT = "count"
         private const val PROBLEM = "problem"
+        private const val FAILED_AT = "failed_at"
         private const val STALE_WARNING = "stale_warning"
 
         @StringRes
