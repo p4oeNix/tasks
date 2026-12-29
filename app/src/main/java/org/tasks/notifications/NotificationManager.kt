@@ -500,6 +500,8 @@ class NotificationManager @Inject constructor(
                 .setOnlyAlertOnce(false)
                 .setShowWhen(true)
                 .setTicker(taskTitle)
+        // p4 fork: emoji from the title is shown as the picture of the reminder
+        P4EmojiIcon.firstEmoji(task.title)?.let { builder.setLargeIcon(P4EmojiIcon.bitmap(it)) }
         val intent = NotificationActivity.newIntent(context, taskTitle.toString(), id, task.readOnly)
         builder.setContentIntent(
                 PendingIntent.getActivity(

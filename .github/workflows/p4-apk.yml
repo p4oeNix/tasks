@@ -16,26 +16,33 @@ jobs:
 
       - uses: ./.github/actions/setup-gradle
 
+      - name: Set version 0.N
+        run: |
+          echo "P4_VERSION=0.${{ github.run_number }}" >> "$GITHUB_ENV"
+          sed -i "s/^VERSION_NAME=.*/VERSION_NAME=0.${{ github.run_number }}/" version.properties
+          sed -i "s/^VERSION_CODE=.*/VERSION_CODE=$((151604 + 2 * ${{ github.run_number }}))/" version.properties
+          cat version.properties
+
       - name: Build generic debug APK
         run: ./gradlew :app:assembleGenericDebug
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/generic/debug/*.apk "p4-todo-${{ github.run_number }}.apk"
+        run: cp app/build/outputs/apk/generic/debug/*.apk "to-do-p4-${P4_VERSION}.apk"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: p4-todo-${{ github.run_number }}
-          path: p4-todo-${{ github.run_number }}.apk
+          name: to-do-p4-${{ env.P4_VERSION }}
+          path: to-do-p4-${{ env.P4_VERSION }}.apk
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "p4-build-${{ github.run_number }}"
-          "p4-todo-${{ github.run_number }}.apk"
+          gh release create "p4-${P4_VERSION}"
+          "to-do-p4-${P4_VERSION}.apk"
           --repo "${{ github.repository }}"
           --target "${{ github.sha }}"
-          --title "P4 To Do build ${{ github.run_number }}"
+          --title "to do [p4] ${P4_VERSION}"
           --notes "Automatic build of the p4 branch."
           --prerelease
