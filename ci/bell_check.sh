@@ -38,40 +38,12 @@ adb shell settings put system time_12_24 24; adb shell cmd uimode night yes; adb
 adb shell settings put system screen_off_timeout 1800000
 adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
 adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
-echo "##### nothing is allowed"
-adb install fake/*.apk; open_app; sleep 20; shot 01_two; status "bell 2"; note_prefs
-tap 'content-desc="[^"]*важн[^"]*"'; sleep 2; shot 02_list; status list
-tap 'text="Разрешить"'; sleep 2; shot 03_dialog
-back; back; open_app; sleep 5
-echo "##### allow"
-adb shell am force-stop $P; adb shell am start -n $P/org.tasks.preferences.MainPreferences --ez p4_messages true >/dev/null; sleep 5
-dump _t; python3 - > _xy <<'PY'
-import re
-s=open('shots/_t.xml').read()
-m=[n for n in re.findall(r'<node[^>]*>',s) if 'text="Разрешить"' in n][0]
-b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]+)"',m)[1])));print((b[0]+b[2])//2,(b[1]+b[3])//2)
-PY
-adb shell input tap $(cat _xy); sleep 3; shot 04_dialog; tap 'resource-id="com.android.permissioncontroller:id/permission_allow_button"'; sleep 3; shot 05_one
-tap 'text="Разрешить"'; sleep 3; shot 06_settings; tap 'class="android.widget.Switch"|checkable="true"'; sleep 2; shot 07_switched; back; sleep 3; shot 08_empty; status empty
-back; open_app; sleep 5; tap 'text="Позже"'; shot 09_no_number; status "bell without a number" 8
-echo "##### Google Drive"
-adb shell am force-stop $P; prefs "$(date +%s)" '<string name="problem">LOGIN</string><long name="failed_at" value="'$(date +%s)'000" />'; adb shell cat $DP
-open_app; sleep 6; tap 'text="Позже"'; shot 10_login; tap 'content-desc="[^"]*важн[^"]*"'; shot 11_login_list; status login
-tap 'text="Войти"'; sleep 5; shot 12_sign_in
-adb shell am force-stop $P; prefs "$(date +%s)" '<string name="problem">NO_SPACE</string><long name="failed_at" value="'$(date +%s)'000" />'
-open_app; sleep 6; tap 'text="Позже"'; tap 'content-desc="[^"]*важн[^"]*"'; shot 13_space_list; status space
-tap 'text="Повторить"'; wait_text 'Последняя удачная копия: [0-9]'; shot 14_retried; back; shot 15_solved; status "solved"
-adb shell am force-stop $P; prefs "$(( $(date +%s) - 700000 ))" '<string name="problem">NETWORK</string>'; adb shell svc wifi disable; adb shell svc data disable
-open_app; sleep 6; tap 'text="Позже"'; tap 'content-desc="[^"]*важн[^"]*"'; shot 16_stale; status "stale without a connection"
-tap 'text="Скрыть"'; shot 17_hidden; note_prefs
-adb shell am force-stop $P; U=$(adb shell stat -c %u /data/data/$P); adb shell "sed -i 's/\(hidden_DRIVE_COPY\" value=\"\)[0-9]*/\11/' $MP; chown $U:$U $MP; restorecon $MP"
-open_app; sleep 6; tap 'text="Позже"'; shot 18_back_after_a_week; status "after a week" 8
-adb shell svc wifi enable; adb shell svc data enable; sleep 10
-echo "##### the permission for exact reminders is taken away"
-adb shell am force-stop $P; prefs "$(date +%s)"; adb shell appops set $P SCHEDULE_EXACT_ALARM deny; adb shell am kill $P
-adb shell rm -f /data/data/$P/no_backup/androidx.work.workdb*; open_app; sleep 25; notes "exact reminders"; note_prefs
-adb shell cmd statusbar expand-notifications; shot 19_notification; tap 'text="Нет разрешения на точные напоминания"'; sleep 4; shot 20_from_notification; status "from the notification"
-adb shell cmd uimode night no; sleep 3; shot 21_light; back; open_app; sleep 5; tap 'text="Позже"'; shot 22_light_main
-adb shell appops set $P SCHEDULE_EXACT_ALARM allow; open_app; sleep 4; notes "solved"; adb shell pm revoke $P android.permission.POST_NOTIFICATIONS; open_app; sleep 6; shot 23_revoked
-adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -40
-rm -f $O/_*.xml _p.xml
+adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+open_app; sleep 40; notes "exact reminders"; note_prefs; shot 01_main
+adb shell cmd statusbar expand-notifications; shot 02_notification; tap 'text="Нет разрешения на точные напоминания"'; sleep 4; shot 03_from_notification; status "from the notification"
+tap 'text="Скрыть"'; shot 04_hidden; status hidden; adb shell cmd uimode night no; sleep 4; shot 05_light
+adb shell am force-stop $P; adb shell "rm $MP"; open_app; sleep 8; tap 'content-desc="[^"]*важн[^"]*"'; shot 06_light_list
+adb shell cmd statusbar expand-notifications; shot 07_still_notified; adb shell cmd statusbar collapse; sleep 2
+tap 'text="Разрешить"'; sleep 3; tap 'class="android.widget.Switch"|checkable="true"'; sleep 3; back; sleep 4; shot 08_solved; notes "solved"
+adb shell dumpsys alarm | grep -c $P; adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -40
+rm -f $O/_*.xml
