@@ -47,7 +47,8 @@ add_task "Buy_bread"; shot 05_new_task; tap 'content-desc="Сохранить"';
 adb exec-out screencap -p > _img.png; adb shell am force-stop $P
 A=/data/data/$P/files/attachments; DB=/data/data/$P/databases/database; adb shell ls /data/data/$P/databases; U=$(adb shell stat -c %u /data/data/$P)
 adb shell mkdir -p $A; adb push _img.png $A/photo.png >/dev/null
-adb shell "sqlite3 $DB \"insert into attachment_file(file_uuid,filename,uri) values('11','photo.png','file:///data/user/0/$P/files/attachments/photo.png'); insert into attachment(task,file,file_uuid) select _id,(select file_id from attachment_file where file_uuid='11'),'11' from tasks limit 1; select * from attachment; select * from attachment_file;\""
+mkdir -p _db; for f in database database-wal database-shm; do adb pull $(dirname $DB)/$f _db/$f >/dev/null; done
+python3 ci/add_attachment.py _db/database && adb push _db/database $DB >/dev/null && adb shell rm -f $DB-wal $DB-shm
 adb shell "chown -R $U:$U /data/data/$P/files /data/data/$P/databases; restorecon -R /data/data/$P"
 open_app; sleep 6; shot 07_tasks; files "before the copy"
 adb shell am force-stop $P; prefs "$(date +%s)"
@@ -58,21 +59,22 @@ tap 'text="Как часто"'; shot 12_frequency; tap 'text="Раз в неде
 tap 'text="\?"'; shot 14_help; back
 mode quota; drive_screen; tap 'text="Сделать копию сейчас"'; wait_text 'нет места'; shot 15_no_space; notes "no space"
 adb shell cmd statusbar expand-notifications; shot 16_problem; mode ok; tap 'text="Повторить"'; sleep 8; shot 17_after_retry; notes "after retry"
-mode damage; tap 'text="Сделать копию сейчас"'; wait_text 'повредился'; status damaged 6; mode ok
+mode damage; tap 'text="Сделать копию сейчас"'; wait_text 'повредился'; status damaged 6; adb shell cat $DP; mode ok
 adb shell svc wifi disable; adb shell svc data disable; sleep 5; tap 'text="Сделать копию сейчас"'; wait_text 'Нет связи'; status offline 6; adb shell svc wifi enable; adb shell svc data enable; sleep 15
 echo "##### a new phone"
+mode fill
 adb shell pm clear $P; for p in POST_NOTIFICATIONS READ_CALENDAR; do adb shell pm grant $P android.permission.$p; done
 open_app; sleep 15; shot 20_empty; adb shell am force-stop $P; prefs "$(date +%s)"; files "cleared"
 drive_screen; find_tap 'text="Вернуть из копии"'; wait_text 'По кнопке'; shot 21_list
 tap 'text="Автоматическая'; shot 22_confirm; back
-tap 'text="По кнопке'; tap 'text="Вернуть"'; wait_text 'Добавлено дел'; shot 23_restored; status restored; tap 'text="(OK|ОК)"'
+tap 'text="По кнопке'; tap 'text="Вернуть"'; wait_text 'Добавлено дел'; shot 23_restored; adb shell cat $DP; status restored; tap 'text="(OK|ОК)"'
 files "restored"; open_app; sleep 8; tap 'text="Позже"'; shot 24_tasks; tap 'text="Buy_bread"'; sleep 4; adb shell input swipe 540 1800 540 600 400; shot 25_photo; status "task with photo"; back
 drive_screen; find_tap 'text="Вернуть из копии"'; wait_text 'По кнопке'; tap 'text="По кнопке'; tap 'text="Вернуть"'; wait_text 'Добавлено дел'; shot 26_restored_twice; status "twice"; tap 'text="(OK|ОК)"'; files "restored twice"
 drive_screen; find_tap 'text="Аккаунт"'; shot 27_disconnect; tap 'text="Отключить"'; shot 28_disconnected
 adb shell ls /data/data/$P/cache; mode state
 echo "##### automatic copy, overdue"
 mode fill; adb shell pm clear $P; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 12; adb shell am force-stop $P; prefs "$(( $(date +%s) - 200000 ))"
-open_app; sleep 30; notes automatic; mode state; adb shell cat $DP
+curl -s http://127.0.0.1:8099/mode/state; open_app; sleep 30; notes automatic; mode state; adb shell cat $DP
 adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 5; find_tap 'text="Резервные копии"'; shot 30_backups
 adb shell cmd uimode night no; drive_screen; shot 29_light
 adb logcat -d | grep -E "FATAL|E AndroidRuntime|Google Drive copy|Cannot read an attached|Unable to remove" | head -40
