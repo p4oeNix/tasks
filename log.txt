@@ -1,0 +1,233 @@
+restarting adbd as root
+Night mode: yes
+adbd is already running as root
+##### real build
+Performing Streamed Install
+Success
+package:com.p4oenix.todo
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- first
+text="Мои задачи"
+content-desc="Ещё"
+text="Здесь нет задач."
+content-desc="Поиск"
+content-desc="Сортировка"
+content-desc="Голосовой ввод"
+content-desc="Создать новую задачу"
+-- not connected
+text="Копии на Google Drive"
+text="Подключить Google Drive"
+text="Откроется окно Google, выберите свой аккаунт"
+text="Что попадёт в копию"
+text="Дела, списки, метки, напоминания, вложенные файлы и настройки приложения"
+text="Копию без Google можно сохранить в файл: Настройки → Резервные копии"
+##### test build with a fake Google Drive
+Performing Streamed Install
+Success
+-- after back
+content-desc="Самое главное"
+text="Вт, 29 дек."
+content-desc="Вт, 29 дек."
+text="Gmail"
+content-desc="Gmail"
+text="Фото"
+content-desc="Фото"
+text="YouTube"
+database
+database-shm
+database-wal
+database.lck
+tasks.db
+tasks.db-journal
+_img.png: 1 file pushed, 0 skipped. 326.6 MB/s (1371262 bytes in 0.004s)
+/data/data/com.p4oenix.todo/databases/database: 1 file pulled, 0 skipped. 8.8 MB/s (4096 bytes in 0.000s)
+/data/data/com.p4oenix.todo/databases/database-wal: 1 file pulled, 0 skipped. 141.8 MB/s (490312 bytes in 0.003s)
+/data/data/com.p4oenix.todo/databases/database-shm: 1 file pulled, 0 skipped. 42.2 MB/s (32768 bytes in 0.001s)
+[(0, 0, 0)] [(1, 1, 1, '11')]
+_db/database: 1 file pushed, 0 skipped. 701.4 MB/s (335872 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- files: before the copy
+-rw-r--r-- 1 u0_a209 u0_a209 1371262 2026-12-29 14:43 /data/data/com.p4oenix.todo/files/attachments/photo.png
+_p.xml: 1 file pushed, 0 skipped. 1.9 MB/s (165 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+-- connected
+text="Копии на Google Drive"
+text="Сделать копию сейчас"
+text="Копий ещё не было"
+text="Автоматически"
+text="Автоматические копии"
+text="Ночью, когда есть интернет"
+text="Как часто"
+text="Каждый день"
+text="Отчёт об успехе"
+text="Уведомление без звука"
+text="Google Drive"
+text="Вернуть из копии"
+text="Выбрать одну из копий на Google Drive"
+text="Аккаунт"
+text="test@example.com&#10;Нажмите, чтобы отключить"
+{"mode": "slow", "auto": 0, "manual": 0, "trashed": 0, "folders": 0}
+{"mode": "ok", "auto": 0, "manual": 1, "trashed": 0, "folders": 1}
+-- notification: manual
+                android.bigText=String (1 дело и настройки, 1,4 МБ. Файл проверен.)
+                android.title=String (Копия на Google Drive сделана)
+{"mode": "quota", "auto": 0, "manual": 1, "trashed": 0, "folders": 1}
+-- notification: no space
+                android.bigText=String (На Google Drive нет места
+                android.title=String (Копия на Google Drive не сделана)
+{"mode": "ok", "auto": 0, "manual": 1, "trashed": 0, "folders": 1}
+-- notification: after retry
+                android.bigText=String (1 дело и настройки, 1,4 МБ. Файл проверен.)
+                android.title=String (Копия на Google Drive сделана)
+{"mode": "damage", "auto": 0, "manual": 2, "trashed": 0, "folders": 1}
+-- damaged
+text="Копии на Google Drive"
+text="Сделать копию сейчас"
+text="Файл повредился при передаче&#10;Последняя удачная копия: 29 дек. 2026 г., 14:45"
+text="Автоматически"
+text="Автоматические копии"
+text="Ночью, когда есть интернет"
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="auto_since" value="1798555450000" />
+    <string name="problem">DAMAGED</string>
+    <long name="last" value="1798555532202" />
+    <int name="count" value="2" />
+    <int name="days" value="7" />
+    <long name="failed_at" value="1798555549199" />
+    <string name="account">test@example.com</string>
+</map>
+{"mode": "ok", "auto": 0, "manual": 2, "trashed": 1, "folders": 1}
+-- offline
+text="Копии на Google Drive"
+text="Сделать копию сейчас"
+text="Нет связи с Google Drive&#10;Последняя удачная копия: 29 дек. 2026 г., 14:45"
+text="Автоматически"
+text="Автоматические копии"
+text="Ночью, когда есть интернет"
+##### a new phone
+{"mode": "ok", "auto": 32, "manual": 2, "trashed": 1, "folders": 1}
+Success
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+_p.xml: 1 file pushed, 0 skipped. 2.6 MB/s (165 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+-- files: cleared
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="auto_since" value="1798555604000" />
+    <int name="count" value="34" />
+    <string name="account">test@example.com</string>
+</map>
+-- restored
+text="Данные из копии возвращены"
+text="Добавлено дел: 1&#10;Уже были, не изменились: 0"
+text="ОК"
+-- files: restored
+-rw-rw---- 1 u0_a209 ext_data_rw 1371262 2026-12-29 14:47 /sdcard/Android/data/com.p4oenix.todo/files/attachments/photo.png
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+NO NODE text="Позже"
+-- task with photo
+text="Добавить метки"
+text="Добавить подзадачу"
+text="Включить напоминания"
+text="Напоминания отключены в настройках Android"
+text="Описание"
+text="Добавить место"
+content-desc="Прикрепить файл"
+text="Не добавлять в календарь"
+text="Таймер"
+text="Создано 2026-12-29 14:43"
+text="Модифицировано 2026-12-29 14:43"
+text="Слишком много информации?"
+content-desc="Сохранить"
+content-desc="Удалить задачу"
+-- twice
+text="Данные из копии возвращены"
+text="Добавлено дел: 0&#10;Уже были, не изменились: 1"
+text="ОК"
+-- files: restored twice
+-rw-rw---- 1 u0_a209 ext_data_rw 1371262 2026-12-29 14:47 /sdcard/Android/data/com.p4oenix.todo/files/attachments/photo.png
+data
+logs
+{"mode": "ok", "auto": 32, "manual": 2, "trashed": 1, "folders": 1}
+##### automatic copy, overdue
+{"mode": "ok", "auto": 64, "manual": 2, "trashed": 1, "folders": 1}
+Success
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+_p.xml: 1 file pushed, 0 skipped. 2.5 MB/s (165 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+{"mode": "ok", "auto": 64, "manual": 2, "trashed": 1, "folders": 1}args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- notification: automatic
+                android.bigText=String (0 дел и настройки, 894 Б. Файл проверен.)
+                android.title=String (Копия на Google Drive сделана)
+{"mode": "ok", "auto": 30, "manual": 2, "trashed": 36, "folders": 1}
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="last_auto" value="1798555758088" />
+    <long name="auto_since" value="1798355755000" />
+    <long name="last" value="1798555758088" />
+    <int name="count" value="32" />
+    <string name="account">test@example.com</string>
+</map>
+Night mode: no
+12-29 14:43:26.047  4213  4253 E libprocessgroup: Unable to remove cgroup /sys/fs/cgroup/uid_99000/pid_7120: Device or resource busy
+12-29 14:45:17.541  8007  8026 E DriveCopies: Google Drive copy failed
+12-29 14:45:49.196  8007  8028 E DriveCopies: Google Drive copy failed
+12-29 14:46:02.109  8007  8028 E DriveCopies: Google Drive copy failed
+12-29 14:47:18.135  8753  8774 W CopyArchive: Cannot read an attached file
+12-29 14:48:23.408  9211  9235 W CopyArchive: Cannot read an attached file
