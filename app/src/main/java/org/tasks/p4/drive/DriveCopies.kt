@@ -333,7 +333,7 @@ class DriveCopies @Inject constructor(
             return
         }
         val builder = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_check_white_24dp)
+            .setSmallIcon(R.drawable.p4_ic_drive)
             .setContentTitle(context.getString(title))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
