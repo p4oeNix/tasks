@@ -20,9 +20,8 @@ import org.tasks.backup.BackupConstants
 import org.tasks.data.dao.CaldavDao
 import org.tasks.data.entity.CaldavAccount
 import org.tasks.date.DateTimeUtils.newDateTime
-import org.tasks.googleapis.InvokerFactory
 import org.tasks.gtasks.GoogleAccountManager
-import timber.log.Timber
+import org.tasks.p4.drive.DriveCopies
 import java.io.File
 import javax.inject.Inject
 
@@ -30,7 +29,7 @@ import javax.inject.Inject
 class PreferencesViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val preferences: Preferences,
-    private val invokers: InvokerFactory,
+    private val driveCopies: DriveCopies,
     private val googleAccountManager: GoogleAccountManager,
     private val caldavDao: CaldavDao,
 ) : ViewModel() {
@@ -77,25 +76,9 @@ class PreferencesViewModel @Inject constructor(
     suspend fun tasksAccount(): CaldavAccount? =
         caldavDao.tasksOrgAccount()
 
-    fun updateDriveBackup() = viewModelScope.launch {
-        if (driveAccount.isNullOrBlank()) {
-            lastDriveBackup.value = -1L
-            return@launch
-        }
-        lastDriveBackup.value = preferences
-                .getStringValue(R.string.p_google_drive_backup_folder)
-                ?.takeIf { it.isNotBlank() }
-                ?.let {
-                    try {
-                        invokers.getDriveInvoker().getFilesByPrefix(it, "auto.", "user.")
-                                .firstOrNull()
-                                ?.let(BackupConstants::getTimestamp)
-                    } catch (e: Exception) {
-                        Timber.e(e)
-                        null
-                    }
-                }
-                ?: preferences.getLong(R.string.p_backups_drive_last, -1L)
+    // p4 fork: the copies are made by org.tasks.p4.drive
+    fun updateDriveBackup() {
+        lastDriveBackup.value = driveCopies.state.value.last.takeIf { it > 0 } ?: -1L
     }
 
     fun updateLocalBackup() = viewModelScope.launch {

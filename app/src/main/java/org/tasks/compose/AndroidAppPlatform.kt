@@ -268,6 +268,7 @@ class AndroidAppPlatform @Inject constructor(
         SettingsDestination.TaskEdit -> fragmentPane(TaskEditPreferences::class.java)
         SettingsDestination.DateAndTime -> fragmentPane(DateAndTime::class.java)
         SettingsDestination.Backups -> fragmentPane(Backups::class.java)
+        SettingsDestination.DriveCopies -> fragmentPane(org.tasks.p4.drive.DriveCopiesFragment::class.java)
         SettingsDestination.Widgets -> fragmentPane(Widgets::class.java)
         SettingsDestination.Advanced -> fragmentPane(Advanced::class.java)
         SettingsDestination.LookAndFeel -> fragmentPane(LookAndFeel::class.java)

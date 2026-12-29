@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceFragmentCompat
 import com.todoroo.astrid.gtasks.auth.GtasksLoginActivity
@@ -18,6 +19,8 @@ import tasks.kmp.generated.resources.Res
 import tasks.kmp.generated.resources.tasks_org
 import org.tasks.auth.SignInActivity
 import org.tasks.extensions.Context.toast
+import org.tasks.p4.drive.DriveCopies
+import org.tasks.p4.drive.DriveCopiesFragment
 import org.tasks.preferences.fragments.MainSettingsComposeFragment
 import org.tasks.preferences.fragments.MainSettingsComposeFragment.Companion.REQUEST_GOOGLE_TASKS
 import org.tasks.preferences.fragments.MainSettingsComposeFragment.Companion.REQUEST_TASKS_ORG
@@ -36,9 +39,15 @@ class MainPreferences : BasePreferences() {
         firebase.logEvent(R.string.event_screen_settings)
     }
 
-    override fun getRootTitle() = R.string.TLA_menu_settings
+    // p4 fork: the notifications of the Google Drive copies open their screen
+    private val driveAction: String?
+        get() = intent.getStringExtra(DriveCopies.EXTRA_ACTION)
 
-    override fun getRootPreference() = MainSettingsComposeFragment()
+    override fun getRootTitle() =
+        if (driveAction == null) R.string.TLA_menu_settings else R.string.p4_drive_title
+
+    override fun getRootPreference(): Fragment =
+        driveAction?.let { DriveCopiesFragment.newInstance(it) } ?: MainSettingsComposeFragment()
 
     override fun onResume() {
         super.onResume()

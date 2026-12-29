@@ -95,3 +95,10 @@ list
 EPr_reset_preferences
 reset_trusted_certificates
 EPr_delete_task_data
+p4_drive_title
+p4_drive_connect
+p4_drive_now
+p4_drive_auto
+p4_drive_frequency
+p4_drive_report
+p4_drive_restore

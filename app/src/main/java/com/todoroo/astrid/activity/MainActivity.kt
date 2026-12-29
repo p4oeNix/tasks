@@ -148,6 +148,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var preferences: Preferences
+    @Inject lateinit var driveCopies: org.tasks.p4.drive.DriveCopies
     @Inject lateinit var defaultFilterProvider: DefaultFilterProvider
     @Inject lateinit var theme: Theme
     @Inject lateinit var taskCreator: TaskCreator
@@ -845,6 +846,7 @@ class MainActivity : AppCompatActivity() {
             restartActivity()
             return
         }
+        driveCopies.onAppOpened()
     }
 
     override fun onPause() {

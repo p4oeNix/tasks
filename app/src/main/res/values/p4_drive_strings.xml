@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- p4 fork: copies on Google Drive -->
+<resources>
+    <string name="p4_drive_title">Google Drive backups</string>
+    <string name="p4_drive_connect">Connect Google Drive</string>
+    <string name="p4_drive_connect_summary">Google will ask you to choose your account</string>
+    <string name="p4_drive_connecting">Connecting…</string>
+    <string name="p4_drive_connected">Google Drive is connected</string>
+    <string name="p4_drive_access_refused">Google Drive is not connected: access was not allowed</string>
+    <string name="p4_drive_content_category">What is saved</string>
+    <string name="p4_drive_content">Tasks, lists, tags, reminders, attached files and the settings of the app</string>
+    <string name="p4_drive_content_summary">A copy without Google can be saved to a file: Settings → Backups</string>
+    <string name="p4_drive_now">Back up now</string>
+    <string name="p4_drive_never">No backup yet</string>
+    <string name="p4_drive_last">Last successful backup: %1$s</string>
+    <string name="p4_drive_done">The backup is saved and checked</string>
+    <string name="p4_drive_auto_category">Automatic</string>
+    <string name="p4_drive_auto">Automatic Google Drive backups</string>
+    <string name="p4_drive_auto_summary">At night, when there is an Internet connection</string>
+    <string name="p4_drive_frequency">How often</string>
+    <string name="p4_drive_every_day">Every day</string>
+    <string name="p4_drive_every_3_days">Every 3 days</string>
+    <string name="p4_drive_every_week">Every week</string>
+    <string name="p4_drive_report">Success report</string>
+    <string name="p4_drive_report_summary">Silent notification</string>
+    <string name="p4_drive_restore">Restore a backup</string>
+    <string name="p4_drive_restore_summary">Choose one of the backups on Google Drive</string>
+    <string name="p4_drive_account">Account</string>
+    <string name="p4_drive_account_summary">%1$s\nTap to disconnect</string>
+    <string name="p4_drive_disconnect_title">Disconnect Google Drive?</string>
+    <string name="p4_drive_disconnect_message">New backups will not be made. Those already on Google Drive stay there.</string>
+    <string name="p4_drive_disconnect_button">Disconnect</string>
+    <string name="p4_drive_loading">Looking for backups…</string>
+    <string name="p4_drive_empty">There are no backups on Google Drive yet</string>
+    <string name="p4_drive_tap_to_retry">Tap to try again</string>
+    <string name="p4_drive_kind_automatic">Automatic</string>
+    <string name="p4_drive_kind_manual">Made by hand</string>
+    <string name="p4_drive_restore_question">Restore the backup of %1$s?</string>
+    <string name="p4_drive_restore_warning">The tasks of the copy will be added to those you have. Tasks that are already here are neither changed nor duplicated. The settings will be replaced with those of the copy.</string>
+    <string name="p4_drive_restore_button">Restore</string>
+    <string name="p4_drive_channel_report">Backup reports</string>
+    <string name="p4_drive_channel_problem">Failed backups</string>
+    <string name="p4_drive_success">Saved to Google Drive</string>
+    <string name="p4_drive_failed">Google Drive backup failed</string>
+    <string name="p4_drive_retry">Try again</string>
+    <string name="p4_drive_sign_in">Sign in</string>
+    <string name="p4_drive_error_network">No connection to Google Drive</string>
+    <string name="p4_drive_error_login">Google asks you to allow the access again</string>
+    <string name="p4_drive_error_not_registered">Google does not know this app: the Google Cloud project is not set up</string>
+    <string name="p4_drive_error_space">There is no space left on Google Drive</string>
+    <string name="p4_drive_error_damaged">The file was damaged on the way</string>
+    <string name="p4_drive_error_other">Something went wrong</string>
+    <string name="p4_drive_name">Google Drive</string>
+    <string name="p4_drive_sending">Saving to Google Drive… %1$d%%</string>
+    <string name="p4_drive_checking">Checking the file…</string>
+    <string name="p4_drive_restoring">Restoring the backup…</string>
+    <string name="p4_drive_restored">The backup is restored</string>
+    <string name="p4_drive_restored_text">Tasks added: %1$d\nAlready here, unchanged: %2$d</string>
+    <string name="p4_drive_restore_failed">The backup could not be restored completely</string>
+    <plurals name="p4_drive_success_text">
+        <item quantity="one">%1$d task and the settings, %2$s. The file is checked.</item>
+        <item quantity="other">%1$d tasks and the settings, %2$s. The file is checked.</item>
+    </plurals>
+    <plurals name="p4_drive_missing_files">
+        <item quantity="one">%1$d attached file was not found on the phone, so it is not in the backup.</item>
+        <item quantity="other">%1$d attached files were not found on the phone, so they are not in the backup.</item>
+    </plurals>
+    <plurals name="p4_drive_count">
+        <item quantity="one">%1$d backup on Google Drive</item>
+        <item quantity="other">%1$d backups on Google Drive</item>
+    </plurals>
+</resources>

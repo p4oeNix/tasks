@@ -304,6 +304,7 @@ class MainSettingsComposeFragment : Fragment() {
             SettingsDestination.DateAndTime -> DateAndTime()
             SettingsDestination.NavigationDrawer -> NavigationDrawer()
             SettingsDestination.Backups -> Backups()
+            SettingsDestination.DriveCopies -> org.tasks.p4.drive.DriveCopiesFragment()
             SettingsDestination.Widgets -> Widgets()
             SettingsDestination.Advanced -> Advanced()
             SettingsDestination.WorksWith -> WorksWith()

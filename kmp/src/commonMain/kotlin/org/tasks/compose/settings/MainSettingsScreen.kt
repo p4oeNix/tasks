@@ -31,6 +31,7 @@ import tasks.kmp.generated.resources.about
 import tasks.kmp.generated.resources.mcp_server
 import tasks.kmp.generated.resources.navigation_drawer
 import tasks.kmp.generated.resources.notifications
+import tasks.kmp.generated.resources.p4_drive_title
 import tasks.kmp.generated.resources.preferences_advanced
 import tasks.kmp.generated.resources.preferences_look_and_feel
 import tasks.kmp.generated.resources.task_defaults
@@ -63,6 +64,8 @@ sealed class SettingsDestination(val titleRes: StringResource) : SettingsPane {
     data object NavigationDrawer : SettingsDestination(Res.string.navigation_drawer)
     @CommonParcelize
     data object Backups : SettingsDestination(Res.string.backup_BPr_header)
+    @CommonParcelize
+    data object DriveCopies : SettingsDestination(Res.string.p4_drive_title)
     @CommonParcelize
     data object Widgets : SettingsDestination(Res.string.widget_settings)
     @CommonParcelize
@@ -229,6 +232,14 @@ fun SettingsCategories(
                 icon = TasksIcons.SD_STORAGE,
                 showWarning = showBackupWarning,
                 onClick = { onSettingsClick(SettingsDestination.Backups) }
+            )
+        }
+        // p4 fork
+        SettingsItemCard(position = CardPosition.Middle) {
+            PreferenceRow(
+                title = stringResource(Res.string.p4_drive_title),
+                icon = TasksIcons.CLOUD_UPLOAD,
+                onClick = { onSettingsClick(SettingsDestination.DriveCopies) }
             )
         }
         if (showWidgets) {

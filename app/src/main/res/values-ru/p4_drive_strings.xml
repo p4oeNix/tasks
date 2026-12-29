@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- p4 fork: copies on Google Drive -->
+<resources>
+    <string name="p4_drive_title">Копии на Google Drive</string>
+    <string name="p4_drive_connect">Подключить Google Drive</string>
+    <string name="p4_drive_connect_summary">Откроется окно Google, выберите свой аккаунт</string>
+    <string name="p4_drive_connecting">Подключаю…</string>
+    <string name="p4_drive_connected">Google Drive подключён</string>
+    <string name="p4_drive_access_refused">Google Drive не подключён: доступ не разрешён</string>
+    <string name="p4_drive_content_category">Что попадёт в копию</string>
+    <string name="p4_drive_content">Дела, списки, метки, напоминания, вложенные файлы и настройки приложения</string>
+    <string name="p4_drive_content_summary">Копию без Google можно сохранить в файл: Настройки → Резервные копии</string>
+    <string name="p4_drive_now">Сделать копию сейчас</string>
+    <string name="p4_drive_never">Копий ещё не было</string>
+    <string name="p4_drive_last">Последняя удачная копия: %1$s</string>
+    <string name="p4_drive_done">Копия сделана и проверена</string>
+    <string name="p4_drive_auto_category">Автоматически</string>
+    <string name="p4_drive_auto">Автоматические копии</string>
+    <string name="p4_drive_auto_summary">Ночью, когда есть интернет</string>
+    <string name="p4_drive_frequency">Как часто</string>
+    <string name="p4_drive_every_day">Каждый день</string>
+    <string name="p4_drive_every_3_days">Раз в 3 дня</string>
+    <string name="p4_drive_every_week">Раз в неделю</string>
+    <string name="p4_drive_report">Отчёт об успехе</string>
+    <string name="p4_drive_report_summary">Уведомление без звука</string>
+    <string name="p4_drive_restore">Вернуть из копии</string>
+    <string name="p4_drive_restore_summary">Выбрать одну из копий на Google Drive</string>
+    <string name="p4_drive_account">Аккаунт</string>
+    <string name="p4_drive_account_summary">%1$s\nНажмите, чтобы отключить</string>
+    <string name="p4_drive_disconnect_title">Отключить Google Drive?</string>
+    <string name="p4_drive_disconnect_message">Новые копии делаться не будут. Те, что уже лежат на Google Drive, останутся.</string>
+    <string name="p4_drive_disconnect_button">Отключить</string>
+    <string name="p4_drive_loading">Ищу копии…</string>
+    <string name="p4_drive_empty">На Google Drive пока нет копий</string>
+    <string name="p4_drive_tap_to_retry">Нажмите, чтобы повторить</string>
+    <string name="p4_drive_kind_automatic">Автоматическая</string>
+    <string name="p4_drive_kind_manual">По кнопке</string>
+    <string name="p4_drive_restore_question">Вернуть копию: %1$s?</string>
+    <string name="p4_drive_restore_warning">Дела из копии добавятся к тем, что уже есть. Уже имеющиеся дела не меняются и не задваиваются. Настройки заменятся теми, что в копии.</string>
+    <string name="p4_drive_restore_button">Вернуть</string>
+    <string name="p4_drive_channel_report">Отчёты о копиях</string>
+    <string name="p4_drive_channel_problem">Копия не сделана</string>
+    <string name="p4_drive_success">Копия на Google Drive сделана</string>
+    <string name="p4_drive_failed">Копия на Google Drive не сделана</string>
+    <string name="p4_drive_retry">Повторить</string>
+    <string name="p4_drive_sign_in">Войти</string>
+    <string name="p4_drive_error_network">Нет связи с Google Drive</string>
+    <string name="p4_drive_error_login">Google просит заново разрешить доступ</string>
+    <string name="p4_drive_error_not_registered">Google не знает это приложение: не настроен проект в Google Cloud</string>
+    <string name="p4_drive_error_space">На Google Drive нет места</string>
+    <string name="p4_drive_error_damaged">Файл повредился при передаче</string>
+    <string name="p4_drive_error_other">Что-то пошло не так</string>
+    <string name="p4_drive_name">Google Drive</string>
+    <string name="p4_drive_sending">Отправляю на Google Drive… %1$d%%</string>
+    <string name="p4_drive_checking">Проверяю файл…</string>
+    <string name="p4_drive_restoring">Возвращаю данные из копии…</string>
+    <string name="p4_drive_restored">Данные из копии возвращены</string>
+    <string name="p4_drive_restored_text">Добавлено дел: %1$d\nУже были, не изменились: %2$d</string>
+    <string name="p4_drive_restore_failed">Вернуть копию полностью не получилось</string>
+    <plurals name="p4_drive_success_text">
+        <item quantity="one">%1$d дело и настройки, %2$s. Файл проверен.</item>
+        <item quantity="few">%1$d дела и настройки, %2$s. Файл проверен.</item>
+        <item quantity="many">%1$d дел и настройки, %2$s. Файл проверен.</item>
+        <item quantity="other">%1$d дела и настройки, %2$s. Файл проверен.</item>
+    </plurals>
+    <plurals name="p4_drive_missing_files">
+        <item quantity="one">%1$d вложенный файл не найден на телефоне, в копии его нет.</item>
+        <item quantity="few">%1$d вложенных файла не найдены на телефоне, в копии их нет.</item>
+        <item quantity="many">%1$d вложенных файлов не найдено на телефоне, в копии их нет.</item>
+        <item quantity="other">%1$d вложенного файла не найдено на телефоне, в копии их нет.</item>
+    </plurals>
+    <plurals name="p4_drive_count">
+        <item quantity="one">На Google Drive %1$d копия</item>
+        <item quantity="few">На Google Drive %1$d копии</item>
+        <item quantity="many">На Google Drive %1$d копий</item>
+        <item quantity="other">На Google Drive %1$d копии</item>
+    </plurals>
+</resources>

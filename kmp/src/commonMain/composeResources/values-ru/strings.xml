@@ -593,4 +593,5 @@
     <string name="collapse_subtasks">Свернуть подзадачи</string>
     <string name="lists">Списки</string>
     <string name="guest_create_list_message">У вас гостевой доступ к общим спискам. Чтобы создавать и синхронизировать свои приватные списки с облаком, нужна подписка Tasks.org. Также вы можете создать бесплатный локальный список — он будет храниться только на этом устройстве.</string>
+    <string name="p4_drive_title">Копии на Google Drive</string>
 </resources>

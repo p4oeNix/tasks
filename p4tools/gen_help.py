@@ -96,6 +96,14 @@ H = {
 "account": "Аккаунт Google, на Диск которого загружаются копии.",
 "device_settings": "Системное резервное копирование Android: копия уезжает в Google вместе с данными телефона.",
 "backups_ignore_warnings": "Не показывать предупреждение, что копии давно не делались.",
+# google drive
+"p4_drive_title": "Копия всех дел и настроек на твоём Google Drive: по кнопке и автоматически.",
+"p4_drive_connect": "Сохраняет дела и настройки на твой Google Drive, чтобы они не пропали вместе с телефоном. Приложение видит там только свои файлы.",
+"p4_drive_now": "Делает копию сразу. Об успехе говорится только после того, как файл на Google Drive сверен с файлом на телефоне. Копии, сделанные кнопкой, приложение само не удаляет.",
+"p4_drive_auto": "Приложение само делает копии, примерно в 3 часа ночи. Если интернета нет, дождётся, когда он появится. Хранятся 30 последних автоматических копий, более старые уходят в корзину Google Drive.",
+"p4_drive_frequency": "Сколько дней проходит между автоматическими копиями.",
+"p4_drive_report": "После каждой удачной автоматической копии показывает уведомление без звука. Если копия не удалась, приложение скажет об этом в любом случае.",
+"p4_drive_restore": "Возвращает дела и настройки из копии на Google Drive. Пригодится на новом телефоне. Дела, которые уже есть в приложении, не меняются и не задваиваются.",
 # widgets
 "add_shortcut_to_home_screen": "Значок на рабочем столе, который сразу открывает создание задачи или нужный список.",
 "add_widget_to_home_screen": "Виджет со списком задач на рабочем столе.",
@@ -118,7 +126,7 @@ def un(t):
     t=html.unescape(t.strip())
     if len(t)>1 and t[0]=='"' and t[-1]=='"': t=t[1:-1]
     return t.replace("\\'", "'").replace('\\"','"').replace("\\n","\n").replace("\\@","@").replace("\\?","?")
-srcs=[load(p) for p in ('kmp/src/commonMain/composeResources/values/strings.xml','kmp/src/commonMain/composeResources/values-ru/strings.xml','app/src/main/res/values/strings.xml','app/src/main/res/values-ru/strings.xml')]
+srcs=[load(p) for p in ('kmp/src/commonMain/composeResources/values/strings.xml','kmp/src/commonMain/composeResources/values-ru/strings.xml','app/src/main/res/values/strings.xml','app/src/main/res/values-ru/strings.xml','app/src/main/res/values/p4_drive_strings.xml','app/src/main/res/values-ru/p4_drive_strings.xml')]
 want=set(open('p4tools/keys.txt').read().split())
 missing=want-set(H); print("no help for:",sorted(missing))
 out={}
