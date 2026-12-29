@@ -35,6 +35,7 @@ import org.tasks.compose.settings.SettingsItemCard
 @Composable
 fun ImportantMessagesScreen(
     messages: List<ImportantMessages.Message>,
+    hasHidden: Boolean,
     solve: (MessageKind) -> Unit,
     hide: (MessageKind) -> Unit,
 ) {
@@ -46,7 +47,7 @@ fun ImportantMessagesScreen(
             .padding(SettingsContentPadding),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (messages.isEmpty()) Nothing()
+        if (messages.isEmpty()) Nothing(hasHidden)
         messages.forEach { MessageCard(it, solve, hide) }
         Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
@@ -82,7 +83,7 @@ private fun MessageCard(
 }
 
 @Composable
-private fun Nothing() {
+private fun Nothing(hasHidden: Boolean) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -98,7 +99,7 @@ private fun Nothing() {
             tint = dim,
         )
         Text(
-            text = stringResource(R.string.p4_messages_none),
+            text = stringResource(if (hasHidden) R.string.p4_messages_only_hidden else R.string.p4_messages_none),
             style = MaterialTheme.typography.bodyLarge,
             color = dim,
             textAlign = TextAlign.Center,

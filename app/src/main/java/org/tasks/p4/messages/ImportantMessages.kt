@@ -45,6 +45,10 @@ class ImportantMessages @Inject constructor(
     private val _messages = MutableStateFlow<List<Message>>(emptyList())
     val messages: StateFlow<List<Message>> = _messages
 
+    /** Whether some problems remain that the user chose to hide. */
+    private val _hidden = MutableStateFlow(false)
+    val hidden: StateFlow<Boolean> = _hidden
+
     init {
         refresh()
         scope.launch {
@@ -67,6 +71,7 @@ class ImportantMessages @Inject constructor(
             // The reminders were not planned without the permission.
             NotificationSchedulerWork.enqueueWork(context)
         }
+        _hidden.value = records.values.any { !MessageLog.isVisible(it, now) }
         _messages.value = records
             .filterValues { MessageLog.isVisible(it, now) }
             .map { (kind, record) -> message(kind, record) }
