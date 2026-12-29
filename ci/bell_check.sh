@@ -39,7 +39,7 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
 adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
 adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-open_app; sleep 15; adb shell am force-stop $P; open_app; sleep 40; adb logcat -d | grep -E "AccessCheck|p4_access" | tail -20; notes "exact reminders"; note_prefs; shot 01_main
+open_app; sleep 15; adb shell input keyevent 3; sleep 2; open_app; sleep 40; adb logcat -d | grep -E "AccessCheckWorker" | tail -20; notes "exact reminders"; note_prefs; shot 01_main
 adb shell cmd statusbar expand-notifications; shot 02_notification; tap 'text="Нет разрешения на точные напоминания"'; sleep 4; shot 03_from_notification; status "from the notification"
 tap 'text="Скрыть"'; shot 04_hidden; status hidden; adb shell cmd uimode night no; sleep 4; shot 05_light
 adb shell am force-stop $P; adb shell "rm $MP"; open_app; sleep 8; tap 'content-desc="[^"]*важн[^"]*"'; shot 06_light_list
