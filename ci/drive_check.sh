@@ -47,7 +47,7 @@ add_task "Buy_bread"; shot 05_new_task; tap 'content-desc="Сохранить"';
 adb exec-out screencap -p > _img.png; adb shell am force-stop $P
 A=/data/data/$P/files/attachments; DB=/data/data/$P/databases/database; adb shell ls /data/data/$P/databases; U=$(adb shell stat -c %u /data/data/$P)
 adb shell mkdir -p $A; adb push _img.png $A/photo.png >/dev/null
-adb shell "sqlite3 $DB \"insert into attachment_file(file_uuid,filename,uri) values('11','photo.png','file:///data/user/0/$P/files/attachments/photo.png'); insert into attachment(task,file_id,file_uuid) select _id,(select file_id from attachment_file where file_uuid='11'),'11' from tasks limit 1; select * from attachment; select * from attachment_file;\""
+adb shell "sqlite3 $DB \"insert into attachment_file(file_uuid,filename,uri) values('11','photo.png','file:///data/user/0/$P/files/attachments/photo.png'); insert into attachment(task,file,file_uuid) select _id,(select file_id from attachment_file where file_uuid='11'),'11' from tasks limit 1; select * from attachment; select * from attachment_file;\""
 adb shell "chown -R $U:$U /data/data/$P/files /data/data/$P/databases; restorecon -R /data/data/$P"
 open_app; sleep 6; shot 07_tasks; files "before the copy"
 adb shell am force-stop $P; prefs "$(date +%s)"
