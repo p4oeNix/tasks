@@ -22,17 +22,20 @@ find_tap(){ for n in 1 2 3 4 5 6 7; do dump _t; if c=$(xy _t "$1"); then y=${c#*
 top(){ for n in 1 2 3 4; do adb shell input swipe 540 1000 540 1700 150; sleep 1; done; }
 back(){ adb shell input keyevent 4; sleep 2; }
 status(){ dump _t; echo "-- $1"; grep -oE '(text|content-desc)="[^"]{2,}"' $O/_t.xml | head -${2:-26}; }
+export LC_ALL=C.UTF-8
 wait_text(){ for n in $(seq 1 25); do dump1 _t; grep -qE "$1" $O/_t.xml && return 0; sleep 2; done; echo "TIMEOUT $1"; return 1; }
 mode(){ curl -s "http://127.0.0.1:8099/mode/$1"; echo; }
-notes(){ echo "-- notification: $1"; adb shell dumpsys notification --noredact | grep -A60 "pkg=$P" | grep -E "android.title=|android.bigText=|Channel.*mId|\"[А-Я].*->" | sort -u | head -12; }
+notes(){ echo "-- notification: $1"; adb shell dumpsys notification --noredact | grep -A60 "pkg=$P" | grep -E "android.title=|android.bigText=|Channel.*mId" | sort -u | head -12; }
 drive_screen(){ adb shell am force-stop $P; adb shell am start -n $P/org.tasks.preferences.MainPreferences --es p4_drive_action ${1:-none} >/dev/null; sleep 6; }
-prefs(){ printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><string name="account">test@example.com</string><long name="auto_since" value="%s000" />%s</map>\n' "$1" "$2" > _p.xml; "$(type -P adb)" push _p.xml $DP >/dev/null; U=$(adb shell stat -c %u /data/data/$P); adb shell "chown $U:$U $DP; chmod 660 $DP; restorecon $DP"; }
+prefs(){ printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><string name="account">test@example.com</string><long name="auto_since" value="%s000" />%s</map>\n' "$1" "${2:-}" > _p.xml; "$(type -P adb)" push _p.xml $DP >/dev/null; U=$(adb shell stat -c %u /data/data/$P); adb shell "chown $U:$U $DP; chmod 660 $DP; restorecon $DP"; }
 add_task(){ adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "$1" -n $P/com.todoroo.astrid.activity.ShareLinkActivity >/dev/null; sleep 6; }
-files(){ echo "-- files: $1"; adb shell "find /data/data/$P /sdcard/Android/data/$P -path '*attachments*' -type f -size +0 | xargs ls -la"; }
+files(){ echo "-- files: $1"; adb shell "find /data/data/$P /sdcard/Android/data/$P -path '*attachments*' -type f -size +0 | xargs -r ls -la"; }
 DP=/data/data/$P/shared_prefs/p4_drive.xml
 adb root; sleep 3; adb wait-for-device; sleep 40
 adb shell settings put system time_12_24 24; adb shell cmd uimode night yes; adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put system screen_off_timeout 1800000
+adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
+adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
 echo "##### real build"
 adb install -g real/*.apk; adb shell pm list packages | grep p4oenix; open_app; sleep 15; shot 00_first; status first
 adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 6; shot 01_settings; find_tap 'text="Копии на Google Drive"'; shot 02_not_connected; status "not connected"
@@ -40,10 +43,10 @@ tap 'text="Подключить Google Drive"'; sleep 6; shot 03_google; back; b
 
 echo "##### test build with a fake Google Drive"
 adb install -r -g fake/*.apk; sleep 3
-add_task "Buy_bread"; shot 05_new_task; back; sleep 2; status "after back" 8
+add_task "Buy_bread"; shot 05_new_task; tap 'content-desc="Сохранить"'; sleep 2; status "after back" 8
 adb exec-out screencap -p > _img.png; adb push _img.png /sdcard/Pictures/photo.png; adb shell content call --uri content://media --method scan_file --arg /sdcard/Pictures/photo.png >/dev/null; sleep 3
 ID=$(adb shell content query --uri content://media/external/images/media --projection _id:_display_name | grep photo.png | sed 's/.*_id=\([0-9]*\).*/\1/'); echo "image $ID"
-adb shell am start -a android.intent.action.SEND -t image/png --es android.intent.extra.TEXT "With_photo" --eu android.intent.extra.STREAM content://media/external/images/media/$ID --grant-read-uri-permission -n $P/com.todoroo.astrid.activity.ShareLinkActivity >/dev/null; sleep 8; shot 06_attachment; back; sleep 3
+adb shell su 2000 am start -a android.intent.action.SEND -t image/png --es android.intent.extra.TEXT "With_photo" --eu android.intent.extra.STREAM content://media/external/images/media/$ID --grant-read-uri-permission -n $P/com.todoroo.astrid.activity.ShareLinkActivity >/dev/null; sleep 8; shot 06_attachment; tap 'content-desc="Сохранить"'; sleep 3; adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A8 | head -20
 open_app; sleep 6; shot 07_tasks; files "before the copy"
 adb shell am force-stop $P; prefs "$(date +%s)"
 drive_screen; shot 08_connected; status connected
@@ -68,5 +71,6 @@ files "restored"; open_app; sleep 6; shot 24_tasks; tap 'text="With_photo"'; sle
 drive_screen; find_tap 'text="Вернуть из копии"'; wait_text 'По кнопке'; tap 'text="По кнопке'; tap 'text="Вернуть"'; wait_text 'Добавлено дел'; shot 26_restored_twice; status "twice"; tap 'text="(OK|ОК)"'; files "restored twice"
 drive_screen; find_tap 'text="Аккаунт"'; shot 27_disconnect; tap 'text="Отключить"'; shot 28_disconnected
 adb shell ls /data/data/$P/cache; mode state
+adb shell cmd uimode night no; drive_screen; shot 29_light
 adb logcat -d | grep -E "FATAL|E AndroidRuntime|Google Drive copy|Cannot read an attached|Unable to remove" | head -40
 rm -f $O/_*.xml _p.xml _img.png

@@ -36,4 +36,4 @@ jobs:
           git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" drive-check-shots
       - if: always()
-        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest'
+        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
