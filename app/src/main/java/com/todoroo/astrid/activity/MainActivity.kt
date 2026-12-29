@@ -222,6 +222,7 @@ class MainActivity : AppCompatActivity() {
                         theme = theme.themeBase.index,
                         primary = theme.themeColor.primaryColor,
                     ) {
+                        org.tasks.p4.P4UpdatePrompt()
                         val navController = rememberNavController()
                             .also { this@MainActivity.navController = it }
                         LaunchedEffect(navController) {

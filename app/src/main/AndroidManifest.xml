@@ -59,6 +59,8 @@
   <!-- google task/etesync/caldav sync and google drive upload -->
   <!-- ******************************************************* -->
   <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- p4 fork: in-app update installs the downloaded APK -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
   <!-- **************************************** -->
@@ -1070,6 +1072,17 @@
     <property
       android:name="android.app.appfunctions.app_metadata"
       android:resource="@xml/app_metadata" />
+
+    <!-- p4 fork: hands the downloaded update APK to the system installer -->
+    <provider
+        android:name="org.tasks.p4.P4UpdateFileProvider"
+        android:authorities="${applicationId}.p4update"
+        android:exported="false"
+        android:grantUriPermissions="true">
+      <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/p4_update_paths"/>
+    </provider>
 
   </application>
 
