@@ -102,3 +102,4 @@ p4_drive_auto
 p4_drive_frequency
 p4_drive_report
 p4_drive_restore
+p4_drive_account
