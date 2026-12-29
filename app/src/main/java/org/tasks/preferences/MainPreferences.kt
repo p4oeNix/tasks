@@ -21,6 +21,8 @@ import org.tasks.auth.SignInActivity
 import org.tasks.extensions.Context.toast
 import org.tasks.p4.drive.DriveCopies
 import org.tasks.p4.drive.DriveCopiesFragment
+import org.tasks.p4.messages.ImportantMessages
+import org.tasks.p4.messages.ImportantMessagesFragment
 import org.tasks.preferences.fragments.MainSettingsComposeFragment
 import org.tasks.preferences.fragments.MainSettingsComposeFragment.Companion.REQUEST_GOOGLE_TASKS
 import org.tasks.preferences.fragments.MainSettingsComposeFragment.Companion.REQUEST_TASKS_ORG
@@ -43,11 +45,18 @@ class MainPreferences : BasePreferences() {
     private val driveAction: String?
         get() = intent.getStringExtra(DriveCopies.EXTRA_ACTION)
 
-    override fun getRootTitle() =
-        if (driveAction == null) R.string.TLA_menu_settings else R.string.p4_drive_title
+    private val showsMessages: Boolean
+        get() = intent.getBooleanExtra(ImportantMessages.EXTRA_MESSAGES, false)
+
+    override fun getRootTitle() = when {
+        showsMessages -> R.string.p4_messages_title
+        driveAction != null -> R.string.p4_drive_title
+        else -> R.string.TLA_menu_settings
+    }
 
     override fun getRootPreference(): Fragment =
-        driveAction?.let { DriveCopiesFragment.newInstance(it) } ?: MainSettingsComposeFragment()
+        if (showsMessages) ImportantMessagesFragment()
+        else driveAction?.let { DriveCopiesFragment.newInstance(it) } ?: MainSettingsComposeFragment()
 
     override fun onResume() {
         super.onResume()

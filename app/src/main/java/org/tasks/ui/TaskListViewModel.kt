@@ -25,7 +25,6 @@ import org.tasks.data.dao.DeletionDao
 import org.tasks.data.dao.TaskDao
 import org.tasks.data.entity.CaldavAccount
 import org.tasks.data.composeTitle
-import org.tasks.extensions.Context.canScheduleExactAlarms
 import org.tasks.feed.BlogPost
 import org.tasks.preferences.PermissionChecker
 import org.tasks.preferences.Preferences
@@ -123,10 +122,7 @@ class TaskListViewModel @Inject constructor(
                 blogPost != null -> blogPost
                 preferences.getBoolean(R.string.p_just_updated, false) ->
                     Banner.AppUpdated
-                preferences.warnNotificationsDisabled && !permissionChecker.hasNotificationPermission() ->
-                    Banner.NotificationsDisabled
-                preferences.warnAlarmsDisabled && !applicationContext.canScheduleExactAlarms() ->
-                    Banner.AlarmsDisabled
+                // p4 fork: the bell tells about the missing permissions, see ImportantMessages
                 inventory.begForMoney && !firebase.subscribeCooldown ->
                     Banner.BegForMoney
                 accounts.any { it.isMicrosoft } && preferences.warnMicrosoft ->

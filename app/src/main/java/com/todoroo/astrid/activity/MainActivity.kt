@@ -149,6 +149,7 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var preferences: Preferences
     @Inject lateinit var driveCopies: org.tasks.p4.drive.DriveCopies
+    @Inject lateinit var importantMessages: org.tasks.p4.messages.ImportantMessages
     @Inject lateinit var defaultFilterProvider: DefaultFilterProvider
     @Inject lateinit var theme: Theme
     @Inject lateinit var taskCreator: TaskCreator
@@ -847,6 +848,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
         driveCopies.onAppOpened()
+        importantMessages.refresh()
+        importantMessages.scheduleChecks()
     }
 
     override fun onPause() {
