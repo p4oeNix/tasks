@@ -26,4 +26,4 @@ The use of information received from Google APIs adheres to the [Google API Serv
 
 ## Questions
 
-Open an issue in [this repository](https://github.com/p4oeNix/tasks/issues).
+Use the contact that Google displays for "p4 apps" in the window where you allow the access.
