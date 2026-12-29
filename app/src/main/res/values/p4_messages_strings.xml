@@ -5,6 +5,7 @@
     <string name="p4_messages_allow">Allow</string>
     <string name="p4_messages_hide">Hide</string>
     <string name="p4_messages_none">Everything is fine, no new messages.</string>
+    <string name="p4_messages_only_hidden">No new messages. A hidden one comes back in a week if its problem is still there.</string>
     <string name="p4_messages_notifications">Task reminders will not come</string>
     <string name="p4_messages_notifications_text">Notifications for to do [p4] are blocked in Android.</string>
     <string name="p4_messages_alarms">No permission for exact reminders</string>

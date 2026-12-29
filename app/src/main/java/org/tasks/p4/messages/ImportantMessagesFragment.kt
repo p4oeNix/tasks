@@ -48,7 +48,13 @@ class ImportantMessagesFragment : Fragment() {
     ) = content {
         SettingsTheme(theme) {
             val list by messages.messages.collectAsStateWithLifecycle()
-            ImportantMessagesScreen(messages = list, solve = ::solve, hide = { messages.hide(it) })
+            val hidden by messages.hidden.collectAsStateWithLifecycle()
+            ImportantMessagesScreen(
+                messages = list,
+                hasHidden = hidden,
+                solve = ::solve,
+                hide = { messages.hide(it) },
+            )
         }
     }
 

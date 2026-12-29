@@ -5,6 +5,7 @@
     <string name="p4_messages_allow">Разрешить</string>
     <string name="p4_messages_hide">Скрыть</string>
     <string name="p4_messages_none">Всё в порядке, новых сообщений нет.</string>
+    <string name="p4_messages_only_hidden">Новых сообщений нет. Скрытое вернётся через неделю, если ничего не починится.</string>
     <string name="p4_messages_notifications">Напоминания о делах не придут</string>
     <string name="p4_messages_notifications_text">В Android запрещены уведомления для to do [p4].</string>
     <string name="p4_messages_alarms">Нет разрешения на точные напоминания</string>
