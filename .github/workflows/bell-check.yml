@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-gradle
       - run: |
-          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.250/' version.properties
+          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.9/' version.properties
           mkdir fake
           python3 ci/use_fake_drive.py
           ./gradlew :app:assembleGenericDebug
@@ -36,5 +36,5 @@ jobs:
           git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" bell-check-shots
       - if: always()
-        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*MessageLogTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
+        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*BackupConstantsTest' --tests '*BackupWorkTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
 

@@ -39,11 +39,31 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
 adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
 adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-open_app; sleep 15; adb shell input keyevent 3; sleep 2; open_app; sleep 40; adb logcat -d | grep -E "AccessCheckWorker" | tail -20; notes "exact reminders"; note_prefs; shot 01_main
-adb shell cmd statusbar expand-notifications; shot 02_notification; tap 'text="Нет разрешения на точные напоминания"'; sleep 4; shot 03_from_notification; status "from the notification"
-tap 'text="Скрыть"'; shot 04_hidden; status hidden; adb shell cmd uimode night no; sleep 4; shot 05_light
-adb shell am force-stop $P; adb shell "rm $MP"; open_app; sleep 8; tap 'content-desc="[^"]*важн[^"]*"'; shot 06_light_list
-adb shell cmd statusbar expand-notifications; shot 07_still_notified; adb shell cmd statusbar collapse; sleep 2
-tap 'text="Разрешить"'; sleep 3; tap 'class="android.widget.Switch"|checkable="true"'; sleep 3; back; sleep 4; shot 08_solved; notes "solved"
-adb shell dumpsys alarm | grep -c $P; adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -40
-rm -f $O/_*.xml
+LB=/sdcard/Android/data/$P/files/backups
+local_files(){ echo "-- local: $1"; adb shell "find /sdcard/Android/data/$P /data/data/$P/files -name '*.json' -o -name '*.zip' | sort"; }
+open_app; sleep 15; status first; adb shell input keyevent 3; sleep 2; open_app; sleep 10
+add_task "Buy_bread"; tap 'content-desc="Сохранить"'; local_files start
+echo "##### settings"
+adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 6; for n in 1 2 3; do adb shell input swipe 540 1800 540 600 300; sleep 1; done; shot 01_settings; status settings 40
+echo "##### backup to a file"
+top; find_tap 'text="Резервные копии"'; tap 'text="Создать резервную копию сейчас"'; adb exec-out screencap -p > $O/02_file_toast.png; sleep 3; shot 03_backups; status backups; local_files manual
+F=$(adb shell "find /sdcard/Android/data/$P /data/data/$P/files -name 'to-do-p4-*.json'" | head -1 | tr -d '\r'); D=$(dirname "$F"); echo "dir $D"
+adb shell "cp '$F' /sdcard/Download/user.20261220T1000.json; for d in 10 11 12 13 14 15 16 17 18; do cp '$F' $D/auto.202612\${d}T0100.json; done; cp '$F' $D/user.20261220T1000.json; chown \$(stat -c %u:%g '$F') $D/*; restorecon -R $D"; local_files seeded
+echo "##### restore a file with an old name"
+adb shell am force-stop $P; adb shell pm clear $P; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15
+adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 6; find_tap 'text="Резервные копии"'; tap 'text="Импортировать резервную копию"'; sleep 4; shot 04_picker; tap 'text="user.20261220T1000[^"]*"' || { tap 'content-desc="[^"]*(корнев|roots)[^"]*"'; tap 'text="(Скачанные файлы|Загрузки|Downloads?)"'; tap 'text="user.20261220T1000[^"]*"'; }; sleep 5; shot 05_imported; status imported
+open_app; sleep 6; shot 06_tasks; status tasks
+echo "##### Google Drive"
+adb shell am force-stop $P; prefs "$(date +%s)"; drive_screen; tap 'text="Сделать копию сейчас"'; wait_text 'Последняя удачная копия'; notes manual; curl -s http://127.0.0.1:8099/names; echo
+adb shell cmd statusbar expand-notifications; shot 07_notification; adb shell cmd statusbar collapse; sleep 2
+mode fill; mode state; tap 'text="Сделать копию сейчас"'; sleep 8; mode state
+drive_screen; find_tap 'text="Вернуть из копии"'; wait_text 'Бекап по кнопке'; shot 08_list; status list 40
+tap 'text="Бекап автоматический'; shot 09_confirm; tap 'text="Вернуть"'; wait_text 'Добавлено дел'; shot 10_restored; status restored
+echo "##### update"
+mode update; adb shell am force-stop $P; open_app; sleep 10; shot 11_update; status update; mode ok
+echo "##### English"
+adb shell cmd locale set-app-locales $P --locales en-US; adb shell am force-stop $P; drive_screen; find_tap 'text="Restore a backup"'; sleep 5; shot 12_english; status english
+echo "##### automatic backup to a file, old and new names together"
+local_files "before"; adb shell cmd jobscheduler get-battery-charging >/dev/null; adb shell am force-stop $P; adb shell settings put global auto_time 0; adb shell "date $(date -d '+3 days' +%m%d%H%M%Y)"; sleep 3; open_app; sleep 25; local_files "3 days later"
+adb logcat -d | grep -E "FATAL|E AndroidRuntime|Unable to" -A12 | head -60
+rm -f $O/_*.xml _p.xml

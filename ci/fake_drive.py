@@ -25,12 +25,16 @@ class H(BaseHTTPRequestHandler):
             m = u.path[6:]
             if m == 'fill':
                 folder = next(f['id'] for f in files.values() if f['mimeType'] == FOLDER)
+                old = next(blobs[f['id']] for f in files.values() if f['mimeType'] != FOLDER)
                 for d in range(1, 33):
-                    add({'name': 'old', 'mimeType': 'application/zip', 'parents': [folder], 'appProperties': {'kind': 'auto', 'time': str(int((time.time() - d * 86400) * 1000))}})
+                    add({'name': 'old', 'mimeType': 'application/zip', 'parents': [folder], 'appProperties': {'kind': 'auto', 'time': str(int((time.time() - d * 86400) * 1000))}}, old)
             elif m != 'state': state['mode'] = m
             live = [f for f in files.values() if not f['trashed'] and f['mimeType'] != FOLDER]
             kind = lambda k: sum(f['appProperties']['kind'] == k for f in live)
             return self.out({'mode': state['mode'], 'auto': kind('auto'), 'manual': kind('manual'), 'trashed': sum(f['trashed'] for f in files.values()), 'folders': sum(f['mimeType'] == FOLDER for f in files.values())})
+        if u.path == '/names': return self.out([f['name'] for f in files.values() if not f['trashed']])
+        if u.path == '/releases':
+            return self.out([{'tag_name': 'p4-0.10', 'assets': [{'name': 'to-do-p4-0.10.apk', 'browser_download_url': 'http://10.0.2.2:8099/apk'}]}] if state['mode'] == 'update' else [])
         if u.path == '/drive/v3/files':
             s = q['q'][0]; r = [f for f in files.values() if not f['trashed']]
             p = re.search(r"'(\w+)' in parents", s)
