@@ -22,12 +22,14 @@ class LocalePickerDialog : DialogFragment() {
         val names = languageTags.map { name(context, it) }
         return dialogBuilder
             .newDialog(R.string.p4_language)
-            .setSingleChoiceItems(names, languageTags.indexOf(chosen(context))) { dialog, which ->
-                parentFragmentManager.setFragmentResult(
+            .setSingleChoiceItems(names, languageTags.indexOf(chosen(context))) { _, which ->
+                val fragmentManager = parentFragmentManager
+                // a new language opens the screen again, the dialog has to be gone by then
+                dismissNow()
+                fragmentManager.setFragmentResult(
                     REQUEST_KEY,
                     bundleOf(EXTRA_LOCALE to languageTags[which])
                 )
-                dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
             .create()
