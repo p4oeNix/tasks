@@ -1,0 +1,97 @@
+Night mode: yes
+##### dialog closes, choice survives an update
+adbd is already running as root
+phone: en-US, app: Unknown package com.p4oenix.todo for userId 0
+Performing Streamed Install
+Success
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- first start
+text="My Tasks" 
+-- chose Русский
+text="Look and feel" text="Мои задачи" text="Русский" text="Язык" 
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- Русский, opened again
+text="Мои задачи" 
+chosen: Locales for com.p4oenix.todo for user 0 are [ru]
+Performing Streamed Install
+Success
+after an update: Locales for com.p4oenix.todo for user 0 are [ru]
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- after an update
+text="Мои задачи" 
+-- 11_after_update
+text="Внешний вид" text="Мои задачи" text="Русский" text="Язык" 
+-- chose English
+text="English" text="Language" text="My Tasks" text="Внешний вид" 
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- English, opened again
+text="My Tasks" 
+NO NODE text="Как в телефоне"
+-- chose Как в телефоне
+text="English" text="Language" text="Same as the phone" text="Русский" 
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- Как в телефоне, opened again
+text="My Tasks" 
+##### from 0.9
+Success
+Performing Streamed Install
+Success
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+0.9: Locales for com.p4oenix.todo for user 0 are []
+-- 0.9
+text="My Tasks" 
+Performing Streamed Install
+Success
+updated from 0.9: Locales for com.p4oenix.todo for user 0 are []
+args: [-p, com.p4oenix.todo, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.p4oenix.todo"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.p4oenix.todo"
+data="android.intent.category.LAUNCHER"
+-- updated from 0.9
+text="My Tasks" 
