@@ -43,4 +43,6 @@
     <string name="p4_copy_not_ours">Файл не является резервной копией этого приложения. Ничего не изменилось.</string>
     <string name="p4_copy_empty">В резервной копии нечего импортировать.</string>
     <string name="p4_copy_automatic">Автоматические копии на телефоне</string>
+    <string name="p4_language">Язык</string>
+    <string name="p4_language_system">Как в телефоне</string>
 </resources>
