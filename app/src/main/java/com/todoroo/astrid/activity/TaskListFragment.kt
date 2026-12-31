@@ -183,6 +183,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 import com.google.android.material.behavior.HideViewOnScrollBehavior
+import org.tasks.themes.LavenderColors
 import org.tasks.themes.accentSurface
 import org.tasks.themes.contentColor
 import androidx.core.view.updateLayoutParams
@@ -491,14 +492,32 @@ class TaskListFragment : Fragment(), OnRefreshListener, Toolbar.OnMenuItemClickL
         requireContext().theme.resolveAttribute(android.R.attr.colorBackground, typedValue, true)
         val scrimColor = typedValue.data
         binding.systemBarScrim.setBackgroundColor((scrimColor and 0x00FFFFFF) or 0xCC000000.toInt()) // 80% opacity
+        val hasDefaultColor = LavenderColors.isDefault(themeColor.primaryColor)
+        val isDark = theme.themeBase.isDarkTheme(requireActivity())
         with (binding.fab) {
-            backgroundTintList = ColorStateList.valueOf(themeColor.primaryColor)
-            imageTintList = ColorStateList.valueOf(themeColor.colorOnPrimary)
+            backgroundTintList = ColorStateList.valueOf(
+                when {
+                    !hasDefaultColor -> themeColor.primaryColor
+                    isDark -> LavenderColors.FAB_DARK
+                    else -> LavenderColors.FAB_LIGHT
+                }
+            )
+            imageTintList = ColorStateList.valueOf(
+                when {
+                    !hasDefaultColor -> themeColor.colorOnPrimary
+                    isDark -> LavenderColors.ON_FAB_DARK
+                    else -> LavenderColors.ON_FAB_LIGHT
+                }
+            )
         }
-        val toolbarContainer = accentSurface(
-            themeColor.primaryColor,
-            MaterialColors.getColor(binding.floatingToolbar, com.google.android.material.R.attr.colorSurfaceContainerLowest),
-        )
+        val toolbarContainer = when {
+            !hasDefaultColor -> accentSurface(
+                themeColor.primaryColor,
+                MaterialColors.getColor(binding.floatingToolbar, com.google.android.material.R.attr.colorSurfaceContainerLowest),
+            )
+            isDark -> LavenderColors.TOOLBAR_DARK
+            else -> LavenderColors.TOOLBAR_LIGHT
+        }
         toolbarContentColor = contentColor(toolbarContainer)
         binding.floatingToolbar.backgroundTintList = ColorStateList.valueOf(toolbarContainer)
         with (binding.floatingToolbarMenu) {

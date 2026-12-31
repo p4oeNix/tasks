@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="window_background">#FF0F1416</color>
-  <color name="content_background">#FF0F1416</color>
-  <color name="dialog_background">#FF1B2023</color>
-  <color name="raised_surface">#FF1B2023</color>
+  <color name="window_background">#FF131318</color>
+  <color name="content_background">#FF131318</color>
+  <color name="dialog_background">#FF2A292F</color>
+  <color name="raised_surface">#FF2A292F</color>
   <color name="widget_background_follow_system">@color/md_background_dark</color>
   <color name="drawer_color_selected">@color/drawer_background_dark_selected</color>
-  <color name="overdue">@color/error_color_material_dark</color>
+  <color name="overdue">#FFFFB4AB</color>
+  <color name="lavender_primary">#FFBEC2FF</color>
+  <color name="lavender_on_primary">#FF272B60</color>
+  <color name="lavender_primary_container">#FF3E4278</color>
+  <color name="lavender_on_primary_container">#FFE0E0FF</color>
+  <color name="lavender_secondary">#FFC5C4DD</color>
+  <color name="lavender_on_secondary">#FF2E2F42</color>
+  <color name="lavender_secondary_container">#FF444559</color>
+  <color name="lavender_on_secondary_container">#FFE1E0F9</color>
+  <color name="lavender_tertiary_container">#FF5E3C52</color>
+  <color name="lavender_on_tertiary_container">#FFFFD8EE</color>
+  <color name="lavender_on_surface">#FFE5E1E9</color>
+  <color name="lavender_on_surface_variant">#FFC7C5D0</color>
+  <color name="lavender_outline">#FF918F9A</color>
+  <color name="lavender_outline_variant">#FF46464F</color>
+  <color name="lavender_surface_container">#FF1F1F25</color>
+  <color name="lavender_surface_container_high">#FF2A292F</color>
+  <color name="lavender_surface_container_highest">#FF35343A</color>
 </resources>

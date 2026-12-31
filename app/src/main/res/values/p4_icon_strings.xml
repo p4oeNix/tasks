@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p4_icon_title">App icon</string>
+    <string name="p4_icon_group_mono">Single colour</string>
+    <string name="p4_icon_group_color">Colourful check mark</string>
+    <string name="p4_icon_number">Icon %1$d</string>
+    <string name="p4_icon_brackets">[ ✓ ]</string>
+    <string name="p4_icon_p4">[p4] with a check mark</string>
+    <string name="p4_icon_list">List</string>
+    <string name="p4_icon_check">Check mark</string>
+    <string name="p4_icon_note">Note</string>
+    <string name="p4_icon_pencil">Pencil</string>
+    <string name="p4_icon_color_ink">Black on white</string>
+    <string name="p4_icon_color_white">White on black</string>
+    <string name="p4_icon_color_silver">Light gray</string>
+    <string name="p4_icon_color_gray">Dark gray</string>
+    <string name="p4_icon_color_lilac">Lilac</string>
+    <string name="p4_icon_color_rose">Pink</string>
+</resources>

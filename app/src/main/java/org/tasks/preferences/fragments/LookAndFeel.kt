@@ -7,8 +7,12 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -22,15 +26,17 @@ import org.tasks.compose.FilterSelectionActivity.Companion.registerForFilterPick
 import org.jetbrains.compose.resources.stringResource
 import org.tasks.compose.settings.LookAndFeelScreen
 import org.tasks.compose.settings.baseThemeName
-import org.tasks.dialogs.ColorPalettePicker
 import org.tasks.dialogs.ColorPalettePicker.Companion.newColorPalette
 import org.tasks.dialogs.ColorPickerAdapter
 import org.tasks.dialogs.ColorWheelPicker
+import org.tasks.dialogs.LauncherIconPicker
+import org.tasks.dialogs.LauncherIconPicker.Companion.newLauncherIconPicker
 import org.tasks.dialogs.ThemePickerDialog
 import org.tasks.dialogs.ThemePickerDialog.Companion.newThemePickerDialog
 import org.tasks.extensions.Context.openUri
 import org.tasks.locale.LocalePickerDialog
 import org.tasks.preferences.BasePreferences
+import org.tasks.themes.LauncherIcons
 import org.tasks.themes.Theme
 import org.tasks.themes.ThemeBase
 import tasks.kmp.generated.resources.Res
@@ -90,7 +96,7 @@ class LookAndFeel : Fragment() {
         parentFragmentManager.setFragmentResultListener(
             REQUEST_KEY_LAUNCHER, this
         ) { _, bundle ->
-            val index = bundle.getInt(ColorPalettePicker.EXTRA_SELECTED, 0)
+            val index = bundle.getInt(LauncherIconPicker.EXTRA_SELECTED, LauncherIcons.DEFAULT)
             viewModel.handleLauncherPickerResult(requireContext(), index)
         }
         parentFragmentManager.setFragmentResultListener(
@@ -117,6 +123,14 @@ class LookAndFeel : Fragment() {
                 dynamicColorProOnly = viewModel.dynamicColorProOnly,
                 themeColor = viewModel.themeColor,
                 launcherColor = viewModel.launcherColor,
+                launcherIcon = {
+                    val icon = LauncherIcons.get(viewModel.launcherIcon).icon
+                    AndroidView(
+                        factory = { ImageView(it) },
+                        update = { it.setImageResource(icon) },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
                 markdownEnabled = viewModel.settings.markdown,
                 openLastViewedList = viewModel.settings.openLastViewedList,
                 defaultFilterName = viewModel.defaultFilterName,
@@ -136,11 +150,8 @@ class LookAndFeel : Fragment() {
                     ).show(parentFragmentManager, FRAG_TAG_COLOR_PICKER)
                 },
                 onLauncher = {
-                    newColorPalette(
-                        REQUEST_KEY_LAUNCHER,
-                        viewModel.launcherColor,
-                        ColorPickerAdapter.Palette.LAUNCHERS,
-                    ).show(parentFragmentManager, FRAG_TAG_COLOR_PICKER)
+                    newLauncherIconPicker(REQUEST_KEY_LAUNCHER, viewModel.launcherIcon)
+                        .show(parentFragmentManager, FRAG_TAG_LAUNCHER_PICKER)
                 },
                 onMarkdown = { enabled ->
                     viewModel.setMarkdown(enabled)
@@ -219,6 +230,7 @@ class LookAndFeel : Fragment() {
         private const val REQUEST_KEY_LAUNCHER = "launcher_picker_result"
         private const val FRAG_TAG_LOCALE_PICKER = "frag_tag_locale_picker"
         private const val FRAG_TAG_THEME_PICKER = "frag_tag_theme_picker"
+        private const val FRAG_TAG_LAUNCHER_PICKER = "frag_tag_launcher_picker"
         private const val FRAG_TAG_COLOR_PICKER = "frag_tag_color_picker"
     }
 }

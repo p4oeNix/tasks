@@ -29,7 +29,7 @@ import org.tasks.compose.pickers.QuickPickTimes
 import org.tasks.data.entity.Task
 import org.tasks.data.entity.TaskAttachment
 import org.tasks.extensions.Context.getResourceUri
-import org.tasks.kmp.org.tasks.themes.ColorProvider.BLUE_500
+import org.tasks.kmp.org.tasks.themes.ColorProvider.DEFAULT_COLOR
 import org.tasks.themes.ThemeBase
 import org.tasks.time.DateTime
 import timber.log.Timber
@@ -784,7 +784,7 @@ class Preferences @JvmOverloads constructor(
     }
 
     val defaultThemeColor: Int
-        get() = getInt(R.string.p_theme_color, BLUE_500)
+        get() = getInt(R.string.p_theme_color, DEFAULT_COLOR)
 
     val dynamicColor: Boolean
         get() = getBoolean(R.string.p_dynamic_color, false)

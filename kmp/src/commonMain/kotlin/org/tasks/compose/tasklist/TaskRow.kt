@@ -307,7 +307,7 @@ fun TaskRow(
 @Composable
 private fun chipColor(seedColor: Int, isDark: Boolean): Color {
     return if (seedColor == 0) {
-        MaterialTheme.colorScheme.surfaceContainerHighest
+        MaterialTheme.colorScheme.secondaryContainer
     } else {
         Color(
             org.tasks.themes.chipColors(seedColor, isDark).backgroundColor

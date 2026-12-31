@@ -5,6 +5,7 @@ import org.tasks.R
 import org.tasks.billing.Inventory
 import org.tasks.compose.chips.ChipDataProvider
 import org.tasks.themes.ColorProvider
+import org.tasks.themes.LavenderColors
 import org.tasks.themes.chipColors
 import javax.inject.Inject
 
@@ -24,6 +25,6 @@ class ChipProvider @Inject constructor(
                 return color.primaryColor
             }
         }
-        return chipColors(activity.getColor(org.tasks.kmp.R.color.grey_300), isDark).backgroundColor
+        return chipColors(LavenderColors.CHIP_SEED, isDark).backgroundColor
     }
 }

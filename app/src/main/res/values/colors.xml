@@ -16,20 +16,38 @@
   <color name="white_87">#deffffff</color>
   <color name="white_60">#99ffffff</color>
 
-  <color name="overdue">@color/error_color_material_light</color>
+  <color name="overdue">#FFBA1A1A</color>
 
-  <color name="md_background_light">@color/design_default_color_background</color>
-  <color name="md_background_dark">#202124</color>
+  <color name="md_background_light">#FFFBF8FF</color>
+  <color name="md_background_dark">#FF1F1F25</color>
 
-  <color name="drawer_background_light_selected">#e8e8e8</color>
-  <color name="drawer_background_dark_selected">#303030</color>
+  <color name="drawer_background_light_selected">#FFE4E1E9</color>
+  <color name="drawer_background_dark_selected">#FF35343A</color>
 
 
-  <!-- Day colors -->
+  <!-- Day colors, the same as LavenderColors.kt -->
+
+  <color name="lavender_primary">#FF565A92</color>
+  <color name="lavender_on_primary">#FFFFFFFF</color>
+  <color name="lavender_primary_container">#FFE0E0FF</color>
+  <color name="lavender_on_primary_container">#FF11144B</color>
+  <color name="lavender_secondary">#FF5C5D72</color>
+  <color name="lavender_on_secondary">#FFFFFFFF</color>
+  <color name="lavender_secondary_container">#FFE1E0F9</color>
+  <color name="lavender_on_secondary_container">#FF191A2C</color>
+  <color name="lavender_tertiary_container">#FFFFD8EE</color>
+  <color name="lavender_on_tertiary_container">#FF2E1125</color>
+  <color name="lavender_on_surface">#FF1B1B21</color>
+  <color name="lavender_on_surface_variant">#FF46464F</color>
+  <color name="lavender_outline">#FF777680</color>
+  <color name="lavender_outline_variant">#FFC7C5D0</color>
+  <color name="lavender_surface_container">#FFEFEDF4</color>
+  <color name="lavender_surface_container_high">#FFE9E7EF</color>
+  <color name="lavender_surface_container_highest">#FFE4E1E9</color>
 
   <color name="window_background">@color/md_background_light</color>
   <color name="content_background">@color/md_background_light</color>
-  <color name="dialog_background">#FFEAEFF1</color>
+  <color name="dialog_background">#FFE9E7EF</color>
   <color name="widget_background_follow_system">@color/md_background_light</color>
   <color name="drawer_color_selected">@color/drawer_background_light_selected</color>
   <color name="map_circle_stroke">#2196f3</color>

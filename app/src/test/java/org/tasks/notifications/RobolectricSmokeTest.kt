@@ -19,7 +19,7 @@ class RobolectricSmokeTest {
     fun androidResourcesAndManifestAreAvailable() {
         val context = ApplicationProvider.getApplicationContext<Context>()
 
-        assertEquals("org.tasks", context.packageName)
+        assertEquals("com.p4oenix.todo", context.packageName)
         assertTrue(context.getString(R.string.TAd_actionEditTask).isNotBlank())
         assertTrue(context.resources.getQuantityString(R.plurals.repeat_times, 2, 2).isNotBlank())
     }

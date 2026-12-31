@@ -10,7 +10,7 @@ import org.tasks.date.DateTimeUtils.toDateTime
 fun AdapterSection.headerColor(
     context: Context,
     groupMode: Int,
-    textColor: Int = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0)
+    textColor: Int = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, 0)
 ) =
     if (groupMode == SORT_START
         && value > 0

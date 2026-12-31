@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p4_icon_title">Значок приложения</string>
+    <string name="p4_icon_group_mono">Одноцветные</string>
+    <string name="p4_icon_group_color">Цветная галочка</string>
+    <string name="p4_icon_number">Значок %1$d</string>
+    <string name="p4_icon_brackets">[ ✓ ]</string>
+    <string name="p4_icon_p4">[p4] с галочкой</string>
+    <string name="p4_icon_list">Список</string>
+    <string name="p4_icon_check">Галочка</string>
+    <string name="p4_icon_note">Записка</string>
+    <string name="p4_icon_pencil">Карандаш</string>
+    <string name="p4_icon_color_ink">Чёрный на белом</string>
+    <string name="p4_icon_color_white">Белый на чёрном</string>
+    <string name="p4_icon_color_silver">Светло-серый</string>
+    <string name="p4_icon_color_gray">Тёмно-серый</string>
+    <string name="p4_icon_color_lilac">Сиреневый</string>
+    <string name="p4_icon_color_rose">Розовый</string>
+</resources>

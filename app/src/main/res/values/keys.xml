@@ -225,6 +225,7 @@
   <string name="tasker_locale">Tasker/Locale</string>
   <string name="p_theme">theme_style</string>
   <string name="p_theme_color">theme_color</string>
+  <string name="p_lavender_colors_applied">p4_lavender_colors_applied</string>
   <string name="p_theme_launcher">theme_launcher</string>
   <string name="p_language">language</string>
 

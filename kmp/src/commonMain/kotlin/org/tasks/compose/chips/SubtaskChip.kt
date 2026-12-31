@@ -30,4 +30,4 @@ fun SubtaskChip(
 
 @Composable
 internal fun defaultChipColor(): Color =
-    MaterialTheme.colorScheme.surfaceContainerHighest
+    MaterialTheme.colorScheme.secondaryContainer

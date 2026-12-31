@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -20,8 +21,7 @@ import org.tasks.filters.FilterPreferenceCodec
 import org.tasks.injection.ApplicationScope
 import org.tasks.preferences.Preferences
 import org.tasks.themes.BaseTheme
-import org.tasks.themes.ThemeColor
-import org.tasks.themes.ThemeColor.getLauncherColor
+import org.tasks.themes.LauncherIcons
 import org.tasks.viewmodel.LookAndFeelViewModel
 import java.util.Locale
 import javax.inject.Inject
@@ -47,13 +47,14 @@ class LookAndFeelHiltViewModel @Inject constructor(
 
     private var currentThemeColor by mutableIntStateOf(preferences.defaultThemeColor)
 
-    private var currentLauncherColor by mutableIntStateOf(launcherPickerColor())
+    private var currentLauncherIcon by mutableIntStateOf(storedLauncherIcon())
 
     override val themeIndex: Int get() = currentThemeBaseIndex
 
     override val themeColor: Int get() = currentThemeColor
 
-    override val launcherColor: Int get() = currentLauncherColor
+    /** Position of the chosen icon in [LauncherIcons.all]. */
+    val launcherIcon: Int get() = currentLauncherIcon
 
     override val dynamicColorAvailable: Boolean get() = DynamicColors.isDynamicColorAvailable()
 
@@ -67,7 +68,7 @@ class LookAndFeelHiltViewModel @Inject constructor(
     fun refreshState(themeBaseIndex: Int, themeColorPickerColor: Int) {
         currentThemeBaseIndex = themeBaseIndex
         currentThemeColor = themeColorPickerColor
-        currentLauncherColor = launcherPickerColor()
+        currentLauncherIcon = storedLauncherIcon()
         refreshState()
     }
 
@@ -119,34 +120,61 @@ class LookAndFeelHiltViewModel @Inject constructor(
     fun handleLauncherPickerResult(context: Context, selectedIndex: Int) {
         setLauncherIcon(context, selectedIndex)
         preferences.setInt(R.string.p_theme_launcher, selectedIndex)
-        currentLauncherColor = getLauncherColor(context, selectedIndex).pickerColor
+        currentLauncherIcon = selectedIndex
     }
 
-    private fun launcherPickerColor() =
-        getLauncherColor(context, preferences.getInt(R.string.p_theme_launcher, DEFAULT_LAUNCHER))
-            .pickerColor
+    private fun storedLauncherIcon() =
+        preferences.getInt(R.string.p_theme_launcher, LauncherIcons.DEFAULT)
 
+    /** Shows exactly one icon; the new one is switched on before the old one is switched off. */
     private fun setLauncherIcon(context: Context, index: Int) {
         val packageManager = context.packageManager
-        for (i in ThemeColor.LAUNCHERS.indices) {
-            val componentName = ComponentName(
-                context,
-                "com.todoroo.astrid.activity.TaskListActivity" + ThemeColor.LAUNCHERS[i]
+        val selected = LauncherIcons.get(index)
+        val changes = LauncherIcons.all
+            .sortedByDescending { it === selected }
+            .mapNotNull { icon ->
+                val component = ComponentName(
+                    context,
+                    "com.todoroo.astrid.activity.TaskListActivity" + icon.alias
+                )
+                val enabled = when (packageManager.getComponentEnabledSetting(component)) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                    PackageManager.COMPONENT_ENABLED_STATE_DEFAULT ->
+                        icon === LauncherIcons.all[LauncherIcons.DEFAULT]
+                    else -> false
+                }
+                when {
+                    enabled == (icon === selected) -> null
+                    enabled -> component to PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    else -> component to PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                }
+            }
+        if (changes.isEmpty()) {
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.setComponentEnabledSettings(
+                changes.map { (component, state) ->
+                    PackageManager.ComponentEnabledSetting(
+                        component,
+                        state,
+                        PackageManager.DONT_KILL_APP
+                    )
+                }
             )
-            packageManager.setComponentEnabledSetting(
-                componentName,
-                if (index == i) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP
-            )
+        } else {
+            changes.forEach { (component, state) ->
+                packageManager.setComponentEnabledSetting(
+                    component,
+                    state,
+                    PackageManager.DONT_KILL_APP
+                )
+            }
         }
     }
 
     sealed interface ThemePickerResult {
         data class ApplyTheme(val index: Int) : ThemePickerResult
         data object PurchaseRequired : ThemePickerResult
-    }
-
-    companion object {
-        private const val DEFAULT_LAUNCHER = 7
     }
 }
