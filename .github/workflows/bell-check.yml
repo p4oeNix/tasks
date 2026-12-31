@@ -20,6 +20,7 @@ jobs:
           (nohup python3 ci/fake_drive.py > fake.log 2>&1 &)
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*BackupConstantsTest' --tests '*BackupWorkTest' --tests '*P4LogTest' --tests '*BackupContentsTest' --tests '*KoinBridgeTest' --tests '*AppGraphTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -35,6 +36,3 @@ jobs:
           mkdir -p shots; cd shots && git init -q -b bell-check-shots && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" bell-check-shots
-      - if: always()
-        run: ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*BackupConstantsTest' --tests '*BackupWorkTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue
-
