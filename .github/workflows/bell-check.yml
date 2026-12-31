@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-gradle
       - run: |
-          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.9/' version.properties
-          sed -i 's/^VERSION_CODE=.*/VERSION_CODE=151622/' version.properties
+          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.10/' version.properties
+          sed -i 's/^VERSION_CODE=.*/VERSION_CODE=151624/' version.properties
           mkdir fake old
-          curl -sfL -o old/to-do-p4-0.8.apk https://github.com/p4oeNix/tasks/releases/download/p4-0.8/to-do-p4-0.8.apk
+          curl -sfL -o old/to-do-p4-0.9.apk https://github.com/p4oeNix/tasks/releases/download/p4-0.9/to-do-p4-0.9.apk
           python3 ci/use_fake_drive.py
           ./gradlew :app:assembleGenericDebug
           cp app/build/outputs/apk/generic/debug/*.apk fake/
@@ -29,7 +29,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash ci/about_check.sh 2>&1 | tee shots.log; mkdir -p shots; cp shots.log shots/log.txt; cp fake.log shots/ || true
+          script: bash ci/language_check.sh 2>&1 | tee shots.log; mkdir -p shots; cp shots.log shots/log.txt; cp fake.log shots/ || true
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,3 +37,5 @@ jobs:
           mkdir -p shots; cd shots && git init -q -b bell-check-shots && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" bell-check-shots
+      - if: always()
+        run: ./gradlew :app:testGenericDebugUnitTest --tests '*KoinBridgeTest' --tests '*AppGraphTest' --tests '*RobolectricSmokeTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest'
