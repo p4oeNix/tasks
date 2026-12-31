@@ -11,6 +11,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.tasks.gtasks.GoogleAccountManager
 import org.tasks.p4.P4App
+import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -165,6 +166,7 @@ class DriveClient(context: Context, accountName: String) {
         retry: Boolean = true,
     ): HttpURLConnection {
         val token = token()
+        val started = System.currentTimeMillis()
         val connection = URL(url).openConnection() as HttpURLConnection
         connection.connectTimeout = 15_000
         connection.readTimeout = 30_000
@@ -178,7 +180,9 @@ class DriveClient(context: Context, accountName: String) {
             connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8")
             connection.outputStream.use { it.write(bytes) }
         }
-        if (connection.responseCode == HttpURLConnection.HTTP_UNAUTHORIZED && retry) {
+        val code = connection.responseCode
+        Timber.d("${override ?: method} ${url.substringBefore('?').substringBeforeLast('/')} -> $code, ${System.currentTimeMillis() - started} ms")
+        if (code == HttpURLConnection.HTTP_UNAUTHORIZED && retry) {
             // The token kept by Android has expired: ask for a new one.
             connection.disconnect()
             accounts.invalidateAuthToken(GoogleAccountManager.ACCOUNT_TYPE, token)

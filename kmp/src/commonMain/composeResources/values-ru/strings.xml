@@ -131,7 +131,7 @@
     <string name="navigation_drawer">Панель навигации</string>
     <string name="backup_BPr_header">Резервные копии</string>
     <string name="preferences_advanced">Расширенные</string>
-    <string name="about">О программе</string>
+    <string name="about">О приложении</string>
     <string name="widget_settings">Настройки виджета</string>
     <plurals name="task_count">
         <item quantity="one">%1$d задача</item>

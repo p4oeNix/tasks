@@ -59,8 +59,8 @@ class BackupConstantsTest {
     @Test
     fun nameHasAppVersionAndTime() {
         val time = DateTime(2026, 12, 31, 10, 30, 5)
-        assertEquals("${P4App.FILE_PREFIX}_backup_2026-12-31_10-30-05.json", BackupConstants.fileName(false, time))
-        assertEquals("${P4App.FILE_PREFIX}_backup_auto_2026-12-31_10-30-05.json", BackupConstants.fileName(true, time))
+        assertEquals("${P4App.FILE_PREFIX}-backup-settings-2026-12-31-103005.json", BackupConstants.fileName(false, time.millis))
+        assertEquals("${P4App.FILE_PREFIX}-backup-settings-auto-2026-12-31-103005.json", BackupConstants.fileName(true, time.millis))
         assertEquals("to-do-p4-${TasksBuildConfig.VERSION_NAME}", P4App.FILE_PREFIX)
     }
 
@@ -68,7 +68,7 @@ class BackupConstantsTest {
     fun readsItsOwnNames() {
         val time = DateTime(2026, 12, 31, 10, 30, 5)
         for (automatic in listOf(true, false)) {
-            val name = BackupConstants.fileName(automatic, time)
+            val name = BackupConstants.fileName(automatic, time.millis)
             assertTrue(BackupConstants.isBackupFile(name))
             assertEquals(automatic, BackupConstants.isAutomatic(name))
             assertEquals(time.millis, BackupConstants.getTimestampFromFilename(name))
@@ -78,10 +78,10 @@ class BackupConstantsTest {
     @Test
     fun onlyAutomaticBackupsAreCleanedUp() {
         assertTrue(BackupConstants.isAutomatic("auto.20261230T0100.json"))
-        assertTrue(BackupConstants.isAutomatic("to-do-p4-0.12_backup_auto_2026-12-31_10-30-00.json"))
+        assertTrue(BackupConstants.isAutomatic("to-do-p4-0.12-backup-settings-auto-2026-12-31-103000.json"))
         assertFalse(BackupConstants.isAutomatic("user.20261230T0100.json"))
-        assertFalse(BackupConstants.isAutomatic("to-do-p4-0.12_backup_2026-12-31_10-30-00.json"))
-        assertFalse(BackupConstants.isAutomatic("to-do-p4-0.12_backup_auto_2026-12-31_10-30-00 (1).json"))
+        assertFalse(BackupConstants.isAutomatic("to-do-p4-0.12-backup-settings-2026-12-31-103000.json"))
+        assertFalse(BackupConstants.isAutomatic("to-do-p4-0.12-backup-settings-auto-2026-12-31-103000 (1).json"))
         assertFalse(BackupConstants.isAutomatic(null))
     }
 }

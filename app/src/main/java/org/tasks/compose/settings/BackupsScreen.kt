@@ -38,14 +38,13 @@ fun BackupsScreen(
     ignoreWarnings: Boolean,
     onDocumentation: () -> Unit,
     onBackupDir: () -> Unit,
-    onBackupNow: () -> Unit,
-    onImportBackup: () -> Unit,
     onBackupsEnabled: (Boolean) -> Unit,
     onDriveBackup: (Boolean) -> Unit,
     onDriveAccount: () -> Unit,
     onAndroidBackup: (Boolean) -> Unit,
     onDeviceSettings: () -> Unit,
     onIgnoreWarnings: (Boolean) -> Unit,
+    settingsCopy: @Composable () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -64,41 +63,36 @@ fun BackupsScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(SettingsContentPadding))
+        // p4 fork: export and import through the windows of Android
+        settingsCopy()
 
-        // Backup directory, backup now, import
+        // Backup directory and automatic backups
+        SectionHeader(
+            R.string.p4_copy_automatic,
+            modifier = Modifier.padding(horizontal = SettingsContentPadding),
+        )
         Column(
             modifier = Modifier.padding(horizontal = SettingsContentPadding),
             verticalArrangement = Arrangement.spacedBy(SettingsCardGap),
         ) {
             SettingsItemCard(position = CardPosition.First) {
+                val errorColor = colorResource(R.color.overdue)
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.automatic_backups),
+                    summary = lastBackupSummary,
+                    checked = backupsEnabled,
+                    onCheckedChange = onBackupsEnabled,
+                    icon = if (showLocalBackupWarning) TasksIcons.ERROR_OUTLINE else null,
+                    iconTint = if (showLocalBackupWarning) errorColor else null,
+                )
+            }
+            SettingsItemCard(position = CardPosition.Last) {
                 PreferenceRow(
                     title = stringResource(R.string.backup_directory),
                     summary = backupDirSummary,
                     summaryMaxLines = Int.MAX_VALUE,
                     showError = showBackupDirWarning,
                     onClick = onBackupDir,
-                )
-            }
-            SettingsItemCard(position = CardPosition.Middle) {
-                PreferenceRow(
-                    title = stringResource(R.string.backup_BAc_export),
-                    summary = lastBackupSummary,
-                    showError = showLocalBackupWarning,
-                    onClick = onBackupNow,
-                )
-            }
-            SettingsItemCard(position = CardPosition.Middle) {
-                PreferenceRow(
-                    title = stringResource(R.string.backup_BAc_import),
-                    onClick = onImportBackup,
-                )
-            }
-            SettingsItemCard(position = CardPosition.Last) {
-                SwitchPreferenceRow(
-                    title = stringResource(R.string.automatic_backups),
-                    checked = backupsEnabled,
-                    onCheckedChange = onBackupsEnabled,
                 )
             }
         }

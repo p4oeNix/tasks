@@ -11,12 +11,12 @@ object BackupConstants {
     /** Names used before to do [p4] 0.9. Those files are still found, restored and cleaned up. */
     private val OLD_NAME = Regex("""(auto|user)\.(\d{2,4})(\d{2})(\d{2})[T-](\d{2})(\d{2})\.json""")
     private val NAME = Regex(
-        """${P4App.FILE_NAME}-[\w.]+?_backup(_auto)?_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})\.json"""
+        """${P4App.FILE_NAME}-[\w.]+?-backup-settings(-auto)?-(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})(\d{2})\.json"""
     )
 
-    /** to-do-p4-0.9_backup_2026-12-31_10-30-00.json, or to-do-p4-0.9_backup_auto_2026-12-31_10-30-00.json */
-    fun fileName(automatic: Boolean, time: DateTime): String =
-        P4App.FILE_PREFIX + "_backup" + (if (automatic) "_auto" else "") + time.toString("'_'yyyy-MM-dd'_'HH-mm-ss") + ".json"
+    /** Only the automatic files are ever deleted, so their names are different. */
+    fun fileName(automatic: Boolean, time: Long): String =
+        P4App.fileName(if (automatic) "backup-settings-auto" else "backup-settings", time, "json")
 
     fun isAutomatic(name: String?): Boolean =
         name != null &&

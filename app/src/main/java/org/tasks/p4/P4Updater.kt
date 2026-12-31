@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -39,38 +40,44 @@ object P4Updater {
     private fun buildNumber(version: String): Int =
         version.substringAfter("0.", "").toIntOrNull() ?: -1
 
-    suspend fun check(): P4Update? = withContext(Dispatchers.IO) {
-        try {
-            val connection = URL(RELEASES).openConnection() as HttpURLConnection
-            connection.connectTimeout = 10_000
-            connection.readTimeout = 10_000
-            connection.setRequestProperty("Accept", "application/vnd.github+json")
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            val releases = JSONArray(body)
-            var best: P4Update? = null
-            var bestNumber = buildNumber(BuildConfig.VERSION_NAME)
-            for (i in 0 until releases.length()) {
-                val release = releases.getJSONObject(i)
-                val tag = release.optString("tag_name")
-                if (!tag.startsWith("p4-0.")) continue
-                val version = tag.removePrefix("p4-")
-                val number = buildNumber(version)
-                if (number <= bestNumber) continue
-                val assets = release.optJSONArray("assets") ?: continue
-                for (j in 0 until assets.length()) {
-                    val asset = assets.getJSONObject(j)
-                    if (asset.optString("name").endsWith(".apk")) {
-                        best = P4Update(version, asset.getString("browser_download_url"))
-                        bestNumber = number
-                        break
-                    }
+    /** Returns null if there is nothing newer or the check failed. */
+    suspend fun check(): P4Update? = try {
+        find()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Timber.e(e, "p4 update check failed")
+        null
+    }
+
+    /** Returns null if there is nothing newer. */
+    suspend fun find(): P4Update? = withContext(Dispatchers.IO) {
+        val connection = URL(RELEASES).openConnection() as HttpURLConnection
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 10_000
+        connection.setRequestProperty("Accept", "application/vnd.github+json")
+        val body = connection.inputStream.bufferedReader().use { it.readText() }
+        val releases = JSONArray(body)
+        var best: P4Update? = null
+        var bestNumber = buildNumber(BuildConfig.VERSION_NAME)
+        for (i in 0 until releases.length()) {
+            val release = releases.getJSONObject(i)
+            val tag = release.optString("tag_name")
+            if (!tag.startsWith("p4-0.")) continue
+            val version = tag.removePrefix("p4-")
+            val number = buildNumber(version)
+            if (number <= bestNumber) continue
+            val assets = release.optJSONArray("assets") ?: continue
+            for (j in 0 until assets.length()) {
+                val asset = assets.getJSONObject(j)
+                if (asset.optString("name").endsWith(".apk")) {
+                    best = P4Update(version, asset.getString("browser_download_url"))
+                    bestNumber = number
+                    break
                 }
             }
-            best
-        } catch (e: Exception) {
-            Timber.e(e, "p4 update check failed")
-            null
         }
+        best
     }
 
     suspend fun download(
@@ -122,18 +129,22 @@ object P4Updater {
 /** Checks for a newer build when the app opens and offers to install it. */
 @Composable
 fun P4UpdatePrompt() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var update by remember { mutableStateOf<P4Update?>(null) }
-    var progress by remember { mutableStateOf<Int?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
         update = P4Updater.check()
     }
-    val available = update ?: return
+    update?.let { P4UpdateDialog(it) { update = null } }
+}
+
+@Composable
+fun P4UpdateDialog(available: P4Update, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var progress by remember { mutableStateOf<Int?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
     val downloading = progress != null
     AlertDialog(
-        onDismissRequest = { if (!downloading) update = null },
+        onDismissRequest = { if (!downloading) onDismiss() },
         title = { Text(text = "Доступна ${P4App.NAME} ${available.version}") },
         text = {
             Text(
@@ -154,7 +165,7 @@ fun P4UpdatePrompt() {
                         try {
                             val file = P4Updater.download(context, available) { progress = it }
                             progress = null
-                            update = null
+                            onDismiss()
                             P4Updater.install(context, file)
                         } catch (e: Exception) {
                             Timber.e(e, "p4 update failed")
@@ -168,7 +179,7 @@ fun P4UpdatePrompt() {
             }
         },
         dismissButton = {
-            TextButton(enabled = !downloading, onClick = { update = null }) {
+            TextButton(enabled = !downloading, onClick = onDismiss) {
                 Text(text = "Позже")
             }
         },

@@ -47,6 +47,7 @@ import org.tasks.location.LocationService
 import org.tasks.notifications.NotificationManager.Companion.createMiscellaneousNotificationChannel
 import org.tasks.opentasks.OpenTaskContentObserver
 import org.tasks.pebble.PebbleService
+import org.tasks.p4.log.P4Log
 import org.tasks.preferences.Preferences
 import org.tasks.preferences.TasksPreferences
 import org.tasks.receivers.ExternalRefreshWork
@@ -105,9 +106,11 @@ class TasksApplication : Application(), Configuration.Provider {
         applyDefaultLanguage()
         syncComposeResourceLocale()
         buildSetup.setup()
+        logSettings()
         val defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             Timber.e(throwable, "Uncaught exception in thread $thread")
+            P4Log.flush()
             defaultExceptionHandler?.uncaughtException(thread, throwable) ?: throw throwable
         }
         upgrade()
@@ -128,6 +131,7 @@ class TasksApplication : Application(), Configuration.Provider {
 
                 override fun onPause(owner: LifecycleOwner) {
                     Timber.d("Application.onPause")
+                    P4Log.flush()
                     owner.lifecycle.coroutineScope.launch {
                         if (dirtyDao.get().hasDirtyTasks().first()) {
                             workManager.get().sync(SyncSource.APP_BACKGROUND)
@@ -136,6 +140,16 @@ class TasksApplication : Application(), Configuration.Provider {
                 }
             }
         )
+    }
+
+    /** p4 fork: the settings without texts, such as names and folders. */
+    private fun logSettings() {
+        val settings: Map<String, Any> = preferences.getPrefs(java.lang.Boolean::class.java) + preferences.getPrefs(Integer::class.java)
+        settings
+            .map { (key, value) -> "$key $value" }
+            .sorted()
+            .chunked(10)
+            .forEach { Timber.tag("Settings").i(it.joinToString(", ")) }
     }
 
     private fun upgrade() {

@@ -1,24 +1,25 @@
 package org.tasks
 
+import android.app.Application
 import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 import com.todoroo.andlib.utility.AndroidUtilities.atLeastQ
 import co.touchlab.kermit.Logger
 import co.touchlab.kermit.Severity
-import org.tasks.logging.FileLogger
 import org.tasks.logging.TimberLogWriter
 import org.tasks.logging.installKermitJulHandler
+import org.tasks.p4.log.P4Log
 import org.tasks.preferences.Preferences
 import timber.log.Timber
 import javax.inject.Inject
 
 class BuildSetup @Inject constructor(
     private val preferences: Preferences,
-    private val fileLogger: FileLogger,
+    private val context: Application,
 ) {
     fun setup() {
         Timber.plant(Timber.DebugTree())
-        Timber.plant(fileLogger)
+        P4Log.start(context)
         Logger.mutableConfig.minSeverity = Severity.Verbose
         Logger.mutableConfig.logWriterList = listOf(TimberLogWriter())
         installKermitJulHandler()

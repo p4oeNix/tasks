@@ -9,7 +9,7 @@
     <string name="p4_drive_access_refused">Google Drive не подключён: доступ не разрешён</string>
     <string name="p4_drive_content_category">Что попадёт в копию</string>
     <string name="p4_drive_content">Дела, списки, метки, напоминания, вложенные файлы и настройки приложения</string>
-    <string name="p4_drive_content_summary">Копию без Google можно сохранить в файл: Настройки → Резервные копии</string>
+    <string name="p4_drive_content_summary">Копию без Google можно сохранить в файл: Настройки → Резервные копии → Экспорт</string>
     <string name="p4_drive_now">Сделать копию сейчас</string>
     <string name="p4_drive_never">Копий ещё не было</string>
     <string name="p4_drive_last">Последняя удачная копия: %1$s</string>

@@ -41,8 +41,8 @@ class BackupWorkTest {
     @Test
     fun oldAndNewNamesAreCountedTogether() {
         val file1 = newFile("auto.20261229T0100.json")
-        val file2 = newFile("to-do-p4-0.9_backup_auto_2026-12-30_01-00-00.json")
-        val file3 = newFile("to-do-p4-0.10_backup_auto_2026-12-31_01-00-00.json")
+        val file2 = newFile("to-do-p4-0.9-backup-settings-auto-2026-12-30-010000.json")
+        val file3 = newFile("to-do-p4-0.10-backup-settings-auto-2026-12-31-010000.json")
         assertEquals(
                 listOf(file1), BackupWork.getDeleteList(arrayOf(file2, file1, file3), 2))
     }

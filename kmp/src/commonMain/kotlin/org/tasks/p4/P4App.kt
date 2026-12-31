@@ -1,6 +1,7 @@
 package org.tasks.p4
 
 import org.tasks.TasksBuildConfig
+import org.tasks.time.DateTime
 
 /** p4 fork: the name and version of the app, written in the same way everywhere. */
 object P4App {
@@ -13,4 +14,8 @@ object P4App {
     val FILE_PREFIX = "$FILE_NAME-${TasksBuildConfig.VERSION_NAME}"
 
     const val FILE_NAME = "to-do-p4"
+
+    /** "to-do-p4-0.9-backup-settings-2026-12-31-103045.json", in local time. */
+    fun fileName(kind: String, time: Long, extension: String): String =
+        "$FILE_PREFIX-$kind-${DateTime(time).toString("yyyy-MM-dd'-'HHmmss")}.$extension"
 }

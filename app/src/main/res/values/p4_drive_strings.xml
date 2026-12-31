@@ -9,7 +9,7 @@
     <string name="p4_drive_access_refused">Google Drive is not connected: access was not allowed</string>
     <string name="p4_drive_content_category">What is saved</string>
     <string name="p4_drive_content">Tasks, lists, tags, reminders, attached files and the settings of the app</string>
-    <string name="p4_drive_content_summary">A copy without Google can be saved to a file: Settings → Backups</string>
+    <string name="p4_drive_content_summary">A copy without Google can be saved to a file: Settings → Backups → Export</string>
     <string name="p4_drive_now">Back up now</string>
     <string name="p4_drive_never">No backup yet</string>
     <string name="p4_drive_last">Last successful backup: %1$s</string>
