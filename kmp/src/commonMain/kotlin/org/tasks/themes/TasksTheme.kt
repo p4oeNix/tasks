@@ -33,7 +33,7 @@ val ThemeColorSpring: SpringSpec<Color> = spring(stiffness = Spring.StiffnessMed
 
 private val LocalIsDarkTheme = compositionLocalOf<Boolean?> { null }
 
-private val LocalThemeColor = compositionLocalOf { BLUE }
+private val LocalThemeColor = compositionLocalOf { ColorProvider.DEFAULT_COLOR }
 
 @Composable
 @ReadOnlyComposable
@@ -66,19 +66,23 @@ fun isDarkTheme(theme: Int): Boolean = when (theme) {
 @Composable
 fun TasksTheme(
     theme: Int = BaseTheme.DEFAULT,
-    primary: Int = BLUE,
+    primary: Int = ColorProvider.DEFAULT_COLOR,
     content: @Composable () -> Unit,
 ) {
     val isDark = isDarkTheme(theme)
     val seedColor = if (primary == WHITE) BLACK else primary
-    val generated = dynamicColorScheme(
-        seedColor = Color(seedColor),
-        isDark = isDark,
-    )
+    val generated = if (LavenderColors.isDefault(seedColor)) {
+        LavenderColors.scheme(isDark)
+    } else {
+        dynamicColorScheme(
+            seedColor = Color(seedColor),
+            isDark = isDark,
+        )
+    }
     val colorScheme = when (theme) {
         0 -> generated.copy(
-            surface = Color(0xFFF0F0F0),
-            background = Color.White,
+            surface = LavenderColors.surfaceLight,
+            background = LavenderColors.backgroundLight,
             surfaceContainerLowest = Color.White,
         )
         1 -> generated.copy(
@@ -87,21 +91,21 @@ fun TasksTheme(
             surfaceContainerLowest = Color(0xFF121212),
         )
         2 -> generated.copy(
-            surface = Color(0xFF0F1416),
-            background = Color(0xFF0F1416),
-            surfaceContainerLowest = Color(0xFF1B2023),
+            surface = LavenderColors.backgroundDark,
+            background = LavenderColors.backgroundDark,
+            surfaceContainerLowest = LavenderColors.cardDark,
         )
         3 -> generated.copy(
             background = Color.Transparent,
             surface = Color(0x99000000),
         )
         else -> if (isDark) generated.copy(
-            surface = Color(0xFF0F1416),
-            background = Color(0xFF0F1416),
-            surfaceContainerLowest = Color(0xFF1B2023),
+            surface = LavenderColors.backgroundDark,
+            background = LavenderColors.backgroundDark,
+            surfaceContainerLowest = LavenderColors.cardDark,
         ) else generated.copy(
-            surface = Color(0xFFF0F0F0),
-            background = Color.White,
+            surface = LavenderColors.surfaceLight,
+            background = LavenderColors.backgroundLight,
             surfaceContainerLowest = Color.White,
         )
     }
@@ -144,14 +148,14 @@ val WarningColor = Color(0xFFFF9800)
 
 // Settings screen colors — referenced from ThemeBase.java for window background
 const val SETTINGS_SURFACE_LIGHT = 0xFFEFECF6.toInt()
-const val SETTINGS_SURFACE_DARK = 0xFF191920.toInt()
+const val SETTINGS_SURFACE_DARK = 0xFF131318.toInt()
 private const val SETTINGS_CARD_LIGHT = 0xFFF8F8FE.toInt()
-private const val SETTINGS_CARD_DARK = 0xFF2B2B34.toInt()
+private const val SETTINGS_CARD_DARK = 0xFF2A292F.toInt()
 
 @Composable
 fun TasksSettingsTheme(
     theme: Int = 5,
-    primary: Int = BLUE,
+    primary: Int = ColorProvider.DEFAULT_COLOR,
     content: @Composable () -> Unit,
 ) {
     TasksTheme(

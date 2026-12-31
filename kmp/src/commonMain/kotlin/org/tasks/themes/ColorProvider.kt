@@ -2,6 +2,7 @@ package org.tasks.kmp.org.tasks.themes
 
 import org.tasks.data.entity.Task
 import org.tasks.themes.ColorTone
+import org.tasks.themes.LavenderColors
 import org.tasks.themes.contentColor
 import org.tasks.themes.tonalColor
 
@@ -13,6 +14,9 @@ data class ThemeColor(
 
 object ColorProvider {
     const val BLUE_500 = -14575885
+
+    /** p4 fork: the default color of the app, see [LavenderColors]. */
+    const val DEFAULT_COLOR = LavenderColors.PRIMARY_LIGHT
     private const val BLUE_GREY_500 = -10453621
     private const val GREY_900 = -14606047
     private const val RED_500 = -769226
@@ -21,12 +25,13 @@ object ColorProvider {
     const val WHITE = -1
     const val BLACK = -16777216
 
-    private val FREE_COLORS = setOf(BLUE_500, BLUE_GREY_500, GREY_900)
+    private val FREE_COLORS = setOf(DEFAULT_COLOR, BLUE_500, BLUE_GREY_500, GREY_900)
 
     fun isFreeColor(color: Int) = color in FREE_COLORS
 
     // Preset colors from the color picker (hex values from kmp/src/androidMain/res/values/colors.xml)
     val PRESET_COLORS: Set<Int> = setOf(
+        DEFAULT_COLOR,
         0xFFD50000.toInt(), // tomato
         0xFFF44336.toInt(), // red_500
         0xFFFF5722.toInt(), // deep_orange_500
@@ -95,6 +100,7 @@ object ColorProvider {
         lightTone: Int = ColorTone.LIGHT_TITLE,
         darkTone: Int = ColorTone.DARK_TITLE,
     ): Int = when {
+        adjust && color == DEFAULT_COLOR && isDark && darkTone == ColorTone.DARK_TITLE -> LavenderColors.PRIMARY_DARK
         adjust && color in PRESET_COLORS && isDark -> tonalColor(color, darkTone)
         adjust && color in PRESET_COLORS && !isDark -> tonalColor(color, lightTone)
         !isDark && color == WHITE -> BLACK

@@ -12,6 +12,7 @@ import org.tasks.data.entity.Task
 import org.tasks.data.isHidden
 import org.tasks.extensions.Context.is24HourFormat
 import org.tasks.extensions.setColorFilter
+import org.tasks.themes.LavenderColors
 import org.tasks.themes.chipColors
 import org.tasks.filters.CaldavFilter
 import org.tasks.filters.Filter
@@ -126,7 +127,7 @@ class WidgetChipProvider @Inject constructor(
 
     private fun newChip(@ColorInt color: Int = 0) = RemoteViews(BuildConfig.APPLICATION_ID, R.layout.widget_chip).apply {
         val seedColor = if (color == 0) {
-            context.getColor(org.tasks.kmp.R.color.grey_300)
+            LavenderColors.CHIP_SEED
         } else {
             color
         }

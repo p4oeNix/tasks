@@ -86,7 +86,7 @@ data class DrawerSettings(
 
 data class LookAndFeelSettings(
     val theme: Int = BaseTheme.DEFAULT,
-    val themeColor: Int = ColorProvider.BLUE_500,
+    val themeColor: Int = ColorProvider.DEFAULT_COLOR,
     val dynamicColor: Boolean = false,
     val markdown: Boolean = false,
     val openLastViewedList: Boolean = true,

@@ -13,6 +13,23 @@
     <item name="background">@color/window_background</item>
     <item name="colorSurface">@color/content_background</item>
     <item name="colorSurfaceContainerLowest">@color/raised_surface</item>
+    <item name="colorPrimary">@color/lavender_primary</item>
+    <item name="colorOnPrimary">@color/lavender_on_primary</item>
+    <item name="colorPrimaryContainer">@color/lavender_primary_container</item>
+    <item name="colorOnPrimaryContainer">@color/lavender_on_primary_container</item>
+    <item name="colorSecondary">@color/lavender_secondary</item>
+    <item name="colorOnSecondary">@color/lavender_on_secondary</item>
+    <item name="colorSecondaryContainer">@color/lavender_secondary_container</item>
+    <item name="colorOnSecondaryContainer">@color/lavender_on_secondary_container</item>
+    <item name="colorTertiaryContainer">@color/lavender_tertiary_container</item>
+    <item name="colorOnTertiaryContainer">@color/lavender_on_tertiary_container</item>
+    <item name="colorOnSurface">@color/lavender_on_surface</item>
+    <item name="colorOnSurfaceVariant">@color/lavender_on_surface_variant</item>
+    <item name="colorOutline">@color/lavender_outline</item>
+    <item name="colorOutlineVariant">@color/lavender_outline_variant</item>
+    <item name="colorSurfaceContainer">@color/lavender_surface_container</item>
+    <item name="colorSurfaceContainerHigh">@color/lavender_surface_container_high</item>
+    <item name="colorSurfaceContainerHighest">@color/lavender_surface_container_highest</item>
     <item name="windowActionModeOverlay">true</item>
     <item name="actionModeStyle">@style/ActionModeStyle</item>
     <item name="actionBarTheme">@style/ActionModeTheme</item>
@@ -40,7 +57,26 @@
     <item name="buttonBarNeutralButtonStyle">@style/AlertButtonStyle</item>
   </style>
 
-  <style name="TasksDialog" parent="DayNightDialog"/>
+  <style name="TasksDialog" parent="DayNightDialog">
+    <item name="colorSurface">@color/dialog_background</item>
+    <item name="colorPrimary">@color/lavender_primary</item>
+    <item name="colorOnPrimary">@color/lavender_on_primary</item>
+    <item name="colorPrimaryContainer">@color/lavender_primary_container</item>
+    <item name="colorOnPrimaryContainer">@color/lavender_on_primary_container</item>
+    <item name="colorSecondary">@color/lavender_secondary</item>
+    <item name="colorOnSecondary">@color/lavender_on_secondary</item>
+    <item name="colorSecondaryContainer">@color/lavender_secondary_container</item>
+    <item name="colorOnSecondaryContainer">@color/lavender_on_secondary_container</item>
+    <item name="colorTertiaryContainer">@color/lavender_tertiary_container</item>
+    <item name="colorOnTertiaryContainer">@color/lavender_on_tertiary_container</item>
+    <item name="colorOnSurface">@color/lavender_on_surface</item>
+    <item name="colorOnSurfaceVariant">@color/lavender_on_surface_variant</item>
+    <item name="colorOutline">@color/lavender_outline</item>
+    <item name="colorOutlineVariant">@color/lavender_outline_variant</item>
+    <item name="colorSurfaceContainer">@color/lavender_surface_container</item>
+    <item name="colorSurfaceContainerHigh">@color/lavender_surface_container_high</item>
+    <item name="colorSurfaceContainerHighest">@color/lavender_surface_container_highest</item>
+  </style>
 
   <style name="ThemeBlack" parent="Tasks">
     <item name="android:windowBackground">@android:color/black</item>

@@ -156,6 +156,7 @@ public class ThemeColor implements Pickable {
   @Override
   public boolean isFree() {
     switch (original) {
+      case LavenderColors.PRIMARY_LIGHT: // default color
       case -14575885: // blue_500
       case -10453621: // blue_grey_500
       case -14606047: // grey_900

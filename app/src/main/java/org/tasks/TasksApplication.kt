@@ -47,6 +47,7 @@ import org.tasks.location.LocationService
 import org.tasks.notifications.NotificationManager.Companion.createMiscellaneousNotificationChannel
 import org.tasks.opentasks.OpenTaskContentObserver
 import org.tasks.pebble.PebbleService
+import org.tasks.kmp.org.tasks.themes.ColorProvider
 import org.tasks.p4.log.P4Log
 import org.tasks.preferences.Preferences
 import org.tasks.preferences.TasksPreferences
@@ -55,6 +56,7 @@ import org.tasks.scheduling.NotificationSchedulerWork
 import org.tasks.service.UpgradeState
 import org.tasks.sync.SyncAdapters
 import org.tasks.sync.SyncSource
+import org.tasks.themes.BaseTheme
 import org.tasks.themes.ThemeBase
 import org.tasks.time.DateTimeUtils2.currentTimeMillis
 import timber.log.Timber
@@ -99,6 +101,19 @@ class TasksApplication : Application(), Configuration.Provider {
         }
     }
 
+    // p4 fork: switches an installed app to the new default colors once, they can be changed in the settings afterwards
+    private fun applyLavenderColors() {
+        if (preferences.getBoolean(R.string.p_lavender_colors_applied, false)) {
+            return
+        }
+        preferences.setInt(R.string.p_theme_color, ColorProvider.DEFAULT_COLOR)
+        preferences.setBoolean(R.string.p_dynamic_color, false)
+        if (preferences.themeBase == BaseTheme.BLACK) {
+            preferences.setInt(R.string.p_theme, BaseTheme.DARK)
+        }
+        preferences.setBoolean(R.string.p_lavender_colors_applied, true)
+    }
+
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(foregroundActivity)
@@ -115,6 +130,7 @@ class TasksApplication : Application(), Configuration.Provider {
         }
         upgrade()
         createMiscellaneousNotificationChannel()
+        applyLavenderColors()
         ThemeBase.getThemeBase(preferences, inventory, null).setDefaultNightMode()
         localBroadcastManager.registerRefreshReceiver(RefreshBroadcastReceiver())
         scope.launch { inventory.subscription.collect { firebase.setSku(it?.sku) } }
