@@ -1,50 +1,59 @@
 package org.tasks.locale
 
 import android.app.Dialog
+import android.content.Context
 import android.os.Bundle
+import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
 import dagger.hilt.android.AndroidEntryPoint
 import org.tasks.R
 import org.tasks.dialogs.DialogBuilder
-import org.xmlpull.v1.XmlPullParser
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
+/** p4 fork: the language of the phone, Russian or English. */
 @AndroidEntryPoint
 class LocalePickerDialog : DialogFragment() {
     @Inject lateinit var dialogBuilder: DialogBuilder
-    @Inject lateinit var locale: Locale
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val locales = ArrayList<Locale>()
-        val xrp = resources.getXml(R.xml.locales_config)
-        var event = xrp.eventType
-        while (event != XmlPullParser.END_DOCUMENT) {
-            if (event == XmlPullParser.START_TAG && xrp.name == "locale") {
-                locales.add(Locale.forLanguageTag(xrp.getAttributeValue(0)))
-            }
-            event = xrp.next()
-        }
-        val display = locales.map { it.getDisplayName(it) }
+        val context = requireContext()
+        val names = languageTags.map { name(context, it) }
         return dialogBuilder
-                .newDialog()
-                .setSingleChoiceItems(display, display.indexOf(locale.getDisplayName(locale))) { dialog, which ->
-                    val locale = locales[which].toLanguageTag()
-                    parentFragmentManager.setFragmentResult(
-                        REQUEST_KEY,
-                        bundleOf(EXTRA_LOCALE to locale)
-                    )
-                    dialog.dismiss()
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
+            .newDialog(R.string.p4_language)
+            .setSingleChoiceItems(names, languageTags.indexOf(chosen(context))) { dialog, which ->
+                parentFragmentManager.setFragmentResult(
+                    REQUEST_KEY,
+                    bundleOf(EXTRA_LOCALE to languageTags[which])
+                )
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .create()
     }
 
     companion object {
         const val EXTRA_LOCALE = "extra_locale"
         const val REQUEST_KEY = "locale_picker_result"
 
+        /** The empty tag is the language of the phone. */
+        private const val SYSTEM = ""
+        private val languageTags = listOf(SYSTEM, "ru", "en")
+
         fun newLocalePickerDialog(): LocalePickerDialog = LocalePickerDialog()
+
+        fun chosenName(context: Context): String = name(context, chosen(context))
+
+        private fun chosen(context: Context): String =
+            LocaleManagerCompat.getApplicationLocales(context)[0]?.language ?: SYSTEM
+
+        private fun name(context: Context, languageTag: String): String =
+            if (languageTag == SYSTEM) {
+                context.getString(R.string.p4_language_system)
+            } else {
+                val locale = Locale.forLanguageTag(languageTag)
+                locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+            }
     }
 }

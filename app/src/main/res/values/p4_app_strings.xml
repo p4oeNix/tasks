@@ -41,4 +41,6 @@
     <string name="p4_copy_not_ours">This file is not a backup of this app. Nothing was changed.</string>
     <string name="p4_copy_empty">There is nothing to import in this backup.</string>
     <string name="p4_copy_automatic">Automatic backups on the phone</string>
+    <string name="p4_language">Language</string>
+    <string name="p4_language_system">Same as the phone</string>
 </resources>
