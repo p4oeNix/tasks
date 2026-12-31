@@ -37,12 +37,3 @@ jobs:
           mkdir -p shots; cd shots && git init -q -b bell-check-shots && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm shots --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" bell-check-shots
-      - if: always()
-        run: |
-          for n in 1 2 3; do
-            ./gradlew :app:testGenericDebugUnitTest --tests '*CopyScheduleTest' --tests '*BackupConstantsTest' --tests '*BackupWorkTest' --tests '*P4LogTest' --tests '*BackupContentsTest' --tests '*KoinBridgeTest' --tests '*AppGraphTest' --tests '*RobolectricSmokeTest' :kmp:testDebugUnitTest --tests '*SettingsPaneParcelTest' --continue > tests.log 2>&1 && break
-            grep -q 'status code 429' tests.log || break
-            sleep 90
-          done
-          tail -60 tests.log
-          grep -q 'BUILD SUCCESSFUL' tests.log

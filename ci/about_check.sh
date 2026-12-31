@@ -38,6 +38,11 @@ adb shell settings put system time_12_24 24; adb shell cmd uimode night yes; adb
 adb shell settings put system screen_off_timeout 1800000
 adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
 adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
+local_files(){ echo "-- local: $1"; adb shell "find /sdcard/Android/data/$P /data/data/$P/files -name '*.json' | sort"; }
+settings(){ adb shell am force-stop $P; adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 6; }
+down(){ for n in 1 2 3; do adb shell input swipe 540 1800 540 600 300; sleep 1; done; }
+save_file(){ sleep 3; shot $1; tap 'text="(СОХРАНИТЬ|Сохранить|SAVE|Save)"'; sleep 4; adb exec-out screencap -p > $O/$1b.png; echo "-- downloads"; adb shell ls -l /sdcard/Download; }
+pick_file(){ sleep 4; shot $1; tap "text=\"$2[^\"]*\"" || { tap 'content-desc="[^"]*(корнев|roots)[^"]*"'; tap 'text="(Скачанные файлы|Загрузки|Downloads?)"'; tap "text=\"$2[^\"]*\""; }; sleep 5; }
 adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 open_app; sleep 15; status first
 add_task "Buy_bread"; tap 'content-desc="Сохранить"'; add_task "Zebra_milk"; tap 'content-desc="Сохранить"'
