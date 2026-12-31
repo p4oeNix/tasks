@@ -5,8 +5,8 @@
     <string name="backup_BAc_import">Импортировать резервную копию</string>
     <string name="backup_BAc_export">Создать резервную копию сейчас</string>
     <string name="export_toast">Сохранено %1$s в %2$s.</string>
-    <string name="import_summary_title">Восстановить сводку</string>
-    <string name="import_summary_message">Файл %1$s содержал %2$s.\n\n %3$s импортировано,\n%4$s уже существовуют,\n%5$s с ошибками</string>
+    <string name="import_summary_title">Итог импорта</string>
+    <string name="import_summary_message">В файле %1$s%2$s.\n\nДобавлено: %3$s\nУже были, не изменились: %4$s\nС ошибками: %5$s</string>
     <string name="import_progress_read">Чтение задачи %d…</string>
     <string name="read_permission_label">Разрешения to do [p4]</string>
     <string name="DLG_hour_minutes">Время (часы : минуты)</string>

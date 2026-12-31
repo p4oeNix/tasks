@@ -70,6 +70,7 @@ import org.tasks.extensions.forEach
 import org.tasks.extensions.jsonString
 import org.tasks.filters.FilterCriteriaProvider
 import org.tasks.preferences.Preferences
+import org.tasks.themes.LauncherIcons
 import timber.log.Timber
 import java.io.IOException
 import java.io.InputStream
@@ -340,6 +341,12 @@ class TasksJsonImporter @Inject constructor(
         reader.close()
         bufferedReader.close()
         `is`.close()
+        // the restored settings name an icon, Android has to show the same one
+        try {
+            LauncherIcons.show(context, preferences.getInt(R.string.p_theme_launcher, LauncherIcons.DEFAULT))
+        } catch (e: Exception) {
+            Timber.e(e, "Launcher icon")
+        }
         return version
     }
 
