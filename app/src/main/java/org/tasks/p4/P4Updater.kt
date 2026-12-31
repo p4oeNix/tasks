@@ -134,13 +134,13 @@ fun P4UpdatePrompt() {
     val downloading = progress != null
     AlertDialog(
         onDismissRequest = { if (!downloading) update = null },
-        title = { Text(text = "Доступна версия ${available.version}") },
+        title = { Text(text = "Доступна ${P4App.NAME} ${available.version}") },
         text = {
             Text(
                 text = when {
                     error != null -> "Не удалось скачать обновление: $error"
                     downloading -> "Скачиваю… $progress%"
-                    else -> "Сейчас установлена ${BuildConfig.VERSION_NAME}. Скачать и установить новую?"
+                    else -> "Сейчас установлена ${P4App.LABEL}. Скачать и установить новую?"
                 }
             )
         },

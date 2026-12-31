@@ -6,10 +6,14 @@ import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.tasks.backup.TasksJsonExporter
+import org.tasks.p4.P4App
 import org.tasks.preferences.DiagnosticInfo
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.zip.ZipEntry
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -38,9 +42,19 @@ class FileLogger @Inject constructor(
         fileLogWriter.log(severity, message, tag ?: "", t)
     }
 
+    /** to-do-p4-0.9_log_2026-12-31_10-30-00.zip */
+    private fun newZipFile(): File {
+        val prefix = "${P4App.FILE_NAME}-"
+        context.cacheDir
+            .listFiles { file -> file.name.startsWith(prefix) && "_log_" in file.name }
+            ?.forEach { it.delete() }
+        val time = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
+        return File(context.cacheDir, "${P4App.FILE_PREFIX}_log_$time.zip")
+    }
+
     suspend fun getZipFile(): File = withContext(Dispatchers.IO) {
         fileLogWriter.zipLogFiles(
-            zipFile = File(context.cacheDir, "logs.zip"),
+            zipFile = newZipFile(),
         ) { zos ->
             try {
                 Runtime

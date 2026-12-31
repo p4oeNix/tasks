@@ -8,12 +8,12 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.tasks.PlatformConfiguration
-import org.tasks.TasksBuildConfig
 import org.tasks.analytics.AnalyticsEvents
 import org.tasks.analytics.Reporting
 import org.tasks.billing.BillingProvider
 import org.tasks.billing.PurchaseState
 import org.tasks.feed.BlogFeedMode
+import org.tasks.p4.P4App
 import org.tasks.preferences.TasksPreferences
 
 open class HelpAndFeedbackViewModel(
@@ -24,7 +24,7 @@ open class HelpAndFeedbackViewModel(
     collectStatistics: Boolean = runBlocking { tasksPreferences.get(TasksPreferences.collectStatistics, true) },
 ) : ViewModel() {
 
-    val versionName: String = TasksBuildConfig.VERSION_NAME
+    val versionName: String = P4App.LABEL
 
     val isGooglePlay: Boolean =
         platformConfiguration.billingProvider == BillingProvider.GOOGLE_PLAY

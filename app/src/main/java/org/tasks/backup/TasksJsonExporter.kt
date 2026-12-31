@@ -196,10 +196,7 @@ class TasksJsonExporter @Inject constructor(
 
 
     private fun getFileName(type: ExportType): String =
-        when (type) {
-            ExportType.EXPORT_TYPE_SERVICE -> String.format(BackupConstants.BACKUP_FILE_NAME, dateForExport)
-            ExportType.EXPORT_TYPE_MANUAL -> String.format(BackupConstants.EXPORT_FILE_NAME, dateForExport)
-        }
+        BackupConstants.fileName(automatic = type == ExportType.EXPORT_TYPE_SERVICE, time = newDateTime())
 
     enum class ExportType {
         EXPORT_TYPE_SERVICE, EXPORT_TYPE_MANUAL
@@ -208,8 +205,6 @@ class TasksJsonExporter @Inject constructor(
     companion object {
         private const val MIME = "application/json"
         private const val EXTENSION = ".json"
-        private val dateForExport: String
-            get() = newDateTime().toString("yyyyMMdd'T'HHmm")
 
         class JsonWriter(val writer: Writer, val json: Json = Json) {
             fun write(data: String) = writer.write(data)

@@ -33,8 +33,8 @@
     <string name="p4_drive_loading">Looking for backups…</string>
     <string name="p4_drive_empty">There are no backups on Google Drive yet</string>
     <string name="p4_drive_tap_to_retry">Tap to try again</string>
-    <string name="p4_drive_kind_automatic">Automatic</string>
-    <string name="p4_drive_kind_manual">Made by hand</string>
+    <string name="p4_drive_kind_automatic">Automatic backup</string>
+    <string name="p4_drive_kind_manual">Manual backup</string>
     <string name="p4_drive_restore_question">Restore the backup of %1$s?</string>
     <string name="p4_drive_restore_warning">The tasks of the copy will be added to those you have. Tasks that are already here are neither changed nor duplicated. The settings will be replaced with those of the copy.</string>
     <string name="p4_drive_restore_button">Restore</string>

@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.tasks.p4.P4App
 import tasks.kmp.generated.resources.Res
 import tasks.kmp.generated.resources.add_account
 import tasks.kmp.generated.resources.continue_without_sync
@@ -54,7 +55,6 @@ import tasks.kmp.generated.resources.legal_disclosure
 import tasks.kmp.generated.resources.legal_disclosure_prefix_continuing
 import tasks.kmp.generated.resources.privacy_policy_proper
 import tasks.kmp.generated.resources.returning_user_import_backup
-import tasks.kmp.generated.resources.tasks_org
 import tasks.kmp.generated.resources.terms_of_service_proper
 import org.tasks.TasksUrls
 import org.tasks.auth.TasksServerEnvironment
@@ -120,7 +120,7 @@ fun WelcomeScreenLayout(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_round_icon),
-                                contentDescription = stringResource(Res.string.tasks_org),
+                                contentDescription = P4App.NAME,
                                 tint = Color.Unspecified,
                                 modifier = iconModifier.size(120.dp)
                             )
@@ -148,7 +148,7 @@ fun WelcomeScreenLayout(
                         Spacer(modifier = Modifier.weight(1f))
                         Icon(
                             painter = painterResource(Res.drawable.ic_round_icon),
-                            contentDescription = stringResource(Res.string.tasks_org),
+                            contentDescription = P4App.NAME,
                             tint = Color.Unspecified,
                             modifier = iconModifier.size(152.dp)
                         )

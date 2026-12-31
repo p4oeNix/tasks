@@ -23,6 +23,7 @@ import org.tasks.analytics.Firebase
 import org.tasks.compose.settings.HelpAndFeedbackContent
 import org.tasks.extensions.Context.openUri
 import org.tasks.logging.AndroidLogExporter
+import org.tasks.p4.P4App
 import org.tasks.preferences.BasePreferences
 import org.tasks.preferences.DiagnosticInfo
 import org.tasks.preferences.Preferences
@@ -61,7 +62,7 @@ class HelpAndFeedback : Fragment() {
                         null
                     )
                     val intent = Intent(Intent.ACTION_SENDTO, uri)
-                        .putExtra(Intent.EXTRA_SUBJECT, "Tasks Feedback")
+                        .putExtra(Intent.EXTRA_SUBJECT, P4App.LABEL)
                         .putExtra(Intent.EXTRA_TEXT, diagnosticInfo.debugInfo)
                     startActivity(intent)
                 },

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- p4 fork: name and version of the app -->
+<resources>
+    <string name="p4_about_summary">На основе Tasks.org (автор Alex Baker), лицензия GPL v3.0. Исходный код</string>
+</resources>

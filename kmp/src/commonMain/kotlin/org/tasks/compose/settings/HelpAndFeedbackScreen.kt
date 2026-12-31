@@ -49,7 +49,6 @@ import tasks.kmp.generated.resources.source_code
 import tasks.kmp.generated.resources.support
 import tasks.kmp.generated.resources.terms_of_service
 import tasks.kmp.generated.resources.third_party_licenses
-import tasks.kmp.generated.resources.version_string
 import tasks.kmp.generated.resources.whats_new
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -99,7 +98,7 @@ fun HelpAndFeedbackScreen(
                 PreferenceRow(
                     title = stringResource(Res.string.whats_new),
                     icon = TasksIcons.NEW_RELEASES,
-                    summary = stringResource(Res.string.version_string, versionName),
+                    summary = versionName,
                     onClick = onWhatsNew,
                 )
             }

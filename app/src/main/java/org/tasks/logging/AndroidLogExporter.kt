@@ -6,6 +6,7 @@ import androidx.core.content.FileProvider
 import com.todoroo.astrid.utility.Constants
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.tasks.TasksUrls
+import org.tasks.p4.P4App
 import org.tasks.preferences.DiagnosticInfo
 import javax.inject.Inject
 
@@ -23,7 +24,7 @@ class AndroidLogExporter @Inject constructor(
         return Intent(Intent.ACTION_SEND)
             .setType("message/rfc822")
             .putExtra(Intent.EXTRA_EMAIL, arrayOf(TasksUrls.SUPPORT_EMAIL))
-            .putExtra(Intent.EXTRA_SUBJECT, "Tasks logs")
+            .putExtra(Intent.EXTRA_SUBJECT, "${P4App.LABEL} logs")
             .putExtra(Intent.EXTRA_TEXT, diagnosticInfo.debugInfo)
             .putExtra(Intent.EXTRA_STREAM, file)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

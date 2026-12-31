@@ -10,7 +10,6 @@ import dagger.assisted.AssistedInject
 import org.tasks.R
 import org.tasks.analytics.Firebase
 import org.tasks.backup.BackupConstants
-import org.tasks.backup.BackupConstants.BACKUP_CLEANUP_MATCHER
 import org.tasks.backup.TasksJsonExporter
 import org.tasks.preferences.Preferences
 import org.tasks.time.DateTimeUtils2.currentTimeMillis
@@ -78,8 +77,7 @@ class BackupWork @AssistedInject constructor(
 
     companion object {
         const val DAYS_TO_KEEP_BACKUP = 7
-        private val FILENAME_FILTER = { f: String -> f.matches(BACKUP_CLEANUP_MATCHER) }
-        val FILE_FILTER = FileFilter { f: File -> FILENAME_FILTER(f.name) }
+        val FILE_FILTER = FileFilter { f: File -> BackupConstants.isAutomatic(f.name) }
         private val BY_LAST_MODIFIED = { f1: File, f2: File ->
             BackupConstants.getTimestamp(f2).compareTo(BackupConstants.getTimestamp(f1))
         }
@@ -90,7 +88,7 @@ class BackupWork @AssistedInject constructor(
 
         private fun getDeleteList(fileArray: Array<DocumentFile>?) =
                 fileArray
-                        ?.filter { FILENAME_FILTER(it.name!!) }
+                        ?.filter { BackupConstants.isAutomatic(it.name) }
                         ?.sortedWith(DOCUMENT_FILE_COMPARATOR)
                         ?.drop(DAYS_TO_KEEP_BACKUP)
                         ?: emptyList()
