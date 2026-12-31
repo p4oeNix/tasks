@@ -29,7 +29,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash ci/bell_check.sh 2>&1 | tee shots.log; mkdir -p shots; cp shots.log shots/log.txt; cp fake.log shots/ || true
+          script: bash ci/about_check.sh 2>&1 | tee shots.log; mkdir -p shots; cp shots.log shots/log.txt; cp fake.log shots/ || true
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
