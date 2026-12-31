@@ -57,6 +57,7 @@ fun LookAndFeelScreen(
     dynamicColorProOnly: Boolean,
     themeColor: Int,
     launcherColor: Int,
+    launcherIcon: (@Composable () -> Unit)? = null,
     showLauncherIcon: Boolean = true,
     showLanguage: Boolean = true,
     markdownEnabled: Boolean,
@@ -125,7 +126,19 @@ fun LookAndFeelScreen(
                 SettingsItemCard(position = CardPosition.forIndex(i, total)) {
                     PreferenceRow(
                         title = stringResource(Res.string.launcher_icon),
-                        leading = { ColorIcon(Color(launcherColor)) },
+                        leading = {
+                            if (launcherIcon == null) {
+                                ColorIcon(Color(launcherColor))
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .padding(start = SettingsContentPadding)
+                                        .size(LauncherIconSize),
+                                ) {
+                                    launcherIcon()
+                                }
+                            }
+                        },
                         onClick = onLauncher,
                     )
                 }
@@ -200,6 +213,8 @@ fun LookAndFeelScreen(
         Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
 }
+
+private val LauncherIconSize = 32.dp
 
 @Composable
 private fun ColorIcon(color: Color) {
