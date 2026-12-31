@@ -1,5 +1,9 @@
 package org.tasks.themes
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.tasks.R
@@ -107,4 +111,51 @@ object LauncherIcons {
 
     /** The icon stored in the settings, or the usual one if the stored number is unknown. */
     fun get(index: Int): LauncherIcon = all.getOrNull(index) ?: all[DEFAULT]
+
+    /** Shows exactly one icon; the new one is switched on before the old one is switched off. */
+    fun show(context: Context, index: Int) {
+        val packageManager = context.packageManager
+        val selected = get(index)
+        val changes = all
+            .sortedByDescending { it === selected }
+            .mapNotNull { icon ->
+                val component = ComponentName(
+                    context,
+                    "com.todoroo.astrid.activity.TaskListActivity" + icon.alias
+                )
+                val enabled = when (packageManager.getComponentEnabledSetting(component)) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                    PackageManager.COMPONENT_ENABLED_STATE_DEFAULT ->
+                        icon === all[DEFAULT]
+                    else -> false
+                }
+                when {
+                    enabled == (icon === selected) -> null
+                    enabled -> component to PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    else -> component to PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                }
+            }
+        if (changes.isEmpty()) {
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.setComponentEnabledSettings(
+                changes.map { (component, state) ->
+                    PackageManager.ComponentEnabledSetting(
+                        component,
+                        state,
+                        PackageManager.DONT_KILL_APP
+                    )
+                }
+            )
+        } else {
+            changes.forEach { (component, state) ->
+                packageManager.setComponentEnabledSetting(
+                    component,
+                    state,
+                    PackageManager.DONT_KILL_APP
+                )
+            }
+        }
+    }
 }

@@ -1,10 +1,7 @@
 package org.tasks.preferences.fragments
 
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -118,60 +115,13 @@ class LookAndFeelHiltViewModel @Inject constructor(
     }
 
     fun handleLauncherPickerResult(context: Context, selectedIndex: Int) {
-        setLauncherIcon(context, selectedIndex)
+        LauncherIcons.show(context, selectedIndex)
         preferences.setInt(R.string.p_theme_launcher, selectedIndex)
         currentLauncherIcon = selectedIndex
     }
 
     private fun storedLauncherIcon() =
         preferences.getInt(R.string.p_theme_launcher, LauncherIcons.DEFAULT)
-
-    /** Shows exactly one icon; the new one is switched on before the old one is switched off. */
-    private fun setLauncherIcon(context: Context, index: Int) {
-        val packageManager = context.packageManager
-        val selected = LauncherIcons.get(index)
-        val changes = LauncherIcons.all
-            .sortedByDescending { it === selected }
-            .mapNotNull { icon ->
-                val component = ComponentName(
-                    context,
-                    "com.todoroo.astrid.activity.TaskListActivity" + icon.alias
-                )
-                val enabled = when (packageManager.getComponentEnabledSetting(component)) {
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
-                    PackageManager.COMPONENT_ENABLED_STATE_DEFAULT ->
-                        icon === LauncherIcons.all[LauncherIcons.DEFAULT]
-                    else -> false
-                }
-                when {
-                    enabled == (icon === selected) -> null
-                    enabled -> component to PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                    else -> component to PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                }
-            }
-        if (changes.isEmpty()) {
-            return
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.setComponentEnabledSettings(
-                changes.map { (component, state) ->
-                    PackageManager.ComponentEnabledSetting(
-                        component,
-                        state,
-                        PackageManager.DONT_KILL_APP
-                    )
-                }
-            )
-        } else {
-            changes.forEach { (component, state) ->
-                packageManager.setComponentEnabledSetting(
-                    component,
-                    state,
-                    PackageManager.DONT_KILL_APP
-                )
-            }
-        }
-    }
 
     sealed interface ThemePickerResult {
         data class ApplyTheme(val index: Int) : ThemePickerResult
