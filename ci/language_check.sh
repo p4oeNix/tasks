@@ -46,16 +46,12 @@ phone(){ adb shell "setprop persist.sys.locale $1; stop; sleep 3; start"; sleep 
 words(){ dump _t; echo "-- $1"; grep -oE 'text="(Мои задачи|My Tasks|Внешний вид|Look and feel|Язык|Language|Как в телефоне|Same as the phone|Русский|English)[^"]*"' $O/_t.xml | sort -u | tr '\n' ' '; echo; }
 language(){ settings; find_tap 'text="(Внешний вид|Look and feel)"'; sleep 2; find_tap 'text="(Язык|Language)"'; shot $1_choice; tap "text=\"$2\""; sleep 4; shot $1_chosen; words "chose $2"; back; sleep 1; shot $1_back; adb shell am force-stop $P; open_app; sleep 7; words "$2, opened again"; }
 look(){ settings; find_tap 'text="(Внешний вид|Look and feel)"'; sleep 2; shot $1; words "$1"; }
-echo "##### English phone, new install"
-phone en-US; adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; words "first start"; look 01_phone_en
-language 02 'Русский'
-echo "##### Russian is kept after a restart of the phone"
-phone en-US; open_app; sleep 10; shot 03_after_restart; words "after the restart"
-language 04 'Как в телефоне'
-echo "##### Russian phone"
-phone ru-RU; open_app; sleep 10; words "same as the phone"; look 05_phone_ru
-language 06 'English'; phone ru-RU; open_app; sleep 10; shot 07_after_restart; words "after the restart"
-echo "##### update from 0.9"
-adb uninstall $P; adb install old/to-do-p4-0.9.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; adb install -r fake/*.apk; open_app; sleep 10; words "updated"; look 08_updated; language 09 'English'
+now(){ echo "$1: $(adb shell cmd locale get-app-locales $P)"; }
+echo "##### dialog closes, choice survives an update"
+phone en-US; adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; words "first start"
+language 10 'Русский'; now chosen; adb install -r fake/*.apk; now "after an update"; open_app; sleep 10; words "after an update"; look 11_after_update
+language 12 'English'; language 13 'Как в телефоне'
+echo "##### from 0.9"
+adb uninstall $P; adb install old/to-do-p4-0.9.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; now "0.9"; words "0.9"; adb install -r fake/*.apk; now "updated from 0.9"; open_app; sleep 10; words "updated from 0.9"
 adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -60
 rm -f $O/_*.xml _p.xml
