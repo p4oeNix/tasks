@@ -38,7 +38,12 @@ adb shell settings put system time_12_24 24; adb shell cmd uimode night yes; adb
 adb shell settings put system screen_off_timeout 1800000
 adb shell service call alarm 3 s16 America/Argentina/Buenos_Aires >/dev/null
 adb shell "setprop persist.sys.locale ru-RU; stop; sleep 3; start"; sleep 50; adb wait-for-device; adb root; sleep 5
-adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+echo "##### update from 0.8"
+adb install old/to-do-p4-0.8.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 15
+adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Kept_from_08 -n $P/com.todoroo.astrid.activity.ShareLinkActivity >/dev/null; sleep 6; tap 'content-desc="Сохранить"'
+adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6; shot 00_old_08
+adb install -r fake/*.apk; adb shell dumpsys package $P | grep -E 'versionName|versionCode'
 local_files(){ echo "-- local: $1"; adb shell "find /sdcard/Android/data/$P /data/data/$P/files -name '*.json' | sort"; }
 settings(){ adb shell am force-stop $P; adb shell am start -n $P/org.tasks.preferences.MainPreferences >/dev/null; sleep 6; }
 down(){ for n in 1 2 3; do adb shell input swipe 540 1800 540 600 300; sleep 1; done; }
@@ -46,6 +51,16 @@ save_file(){ sleep 3; shot $1; tap 'text="(СОХРАНИТЬ|Сохранить
 pick_file(){ sleep 4; shot $1; tap "text=\"$2[^\"]*\"" || { tap 'content-desc="[^"]*(корнев|roots)[^"]*"'; tap 'text="(Скачанные файлы|Загрузки|Downloads?)"'; tap "text=\"$2[^\"]*\""; }; sleep 5; }
 open_app; sleep 15; status first; adb shell input keyevent 3; sleep 2; open_app; sleep 10
 add_task "Buy_bread"; tap 'content-desc="Сохранить"'; add_task "Zebra_milk"; tap 'content-desc="Сохранить"'
+echo "##### new colours"
+open_app; sleep 6; shot 30_tasks_dark; status "tasks after the update"
+tap 'text="Buy_bread"'; shot 31_edit_dark; back; adb shell am force-stop $P; open_app; sleep 6
+tap 'content-desc="(Открыть меню|Меню|Menu|Списки)[^"]*"' || adb shell input tap 80 2250; sleep 2; shot 32_lists_dark
+icon(){ settings; find_tap 'text="Внешний вид"'; sleep 2; shot $1_look; find_tap 'text="Иконка запуска"'; sleep 2; shot $1_picker; tap "content-desc=\"$2\""; shot $1_colours; tap "content-desc=\"$3\""; sleep 4; shot $1_chosen
+echo "-- launcher entries"; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep $P
+adb shell input keyevent 3; sleep 3; adb shell input swipe 540 1900 540 500 300; sleep 4; shot $1_home; adb shell input keyevent 3; sleep 2; }
+echo "##### launcher icon"
+icon 33 '\[ ✓ \]' 'Сиреневый'; icon 34 'Карандаш' 'Белый на чёрном'
+open_app; sleep 6; status "opens after the icon change" 12
 echo "##### settings and about"
 settings; down; shot 01_settings; status settings 40; find_tap 'text="О приложении"'; sleep 2; shot 02_about; status about 40
 tap 'text="Проверить обновления"'; sleep 4; shot 03_latest; mode update; tap 'text="Проверить обновления"'; sleep 4; shot 04_update; status update 40; tap 'text="Позже"'; mode ok
@@ -84,5 +99,7 @@ tap 'text="Очистить лог"'; sleep 2; shot 24_cleared; tap 'text="Ур�
 echo "##### English and light"
 adb shell cmd uimode night no; adb shell cmd locale set-app-locales $P --locales en-US; settings; down; find_tap 'text="About"'; shot 26_about_en; status "about english" 40
 settings; find_tap 'text="Backups"'; shot 27_backups_en; drive_screen; find_tap 'text="Restore a backup"'; sleep 5; shot 28_list_en; status "list english"
+open_app; sleep 6; shot 40_tasks_light; add_task Light_task; shot 41_edit_light; tap 'content-desc="Save"'
+settings; shot 42_settings_light; find_tap 'text="Look and feel"'; shot 43_look_light; find_tap 'text="Launcher icon"'; shot 44_picker_light; back
 adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -60
 rm -f $O/_*.xml _p.xml
