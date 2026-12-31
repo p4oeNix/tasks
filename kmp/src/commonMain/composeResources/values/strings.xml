@@ -15,7 +15,7 @@
     <string name="caldav_home_set_not_found">Home set not found</string>
     <string name="subscription_required_description">Unlock all features for as little as $1 USD/year</string>
     <string name="upgrade">Upgrade</string>
-    <string name="upgrading_title">Updating Tasks.org</string>
+    <string name="upgrading_title">Updating to do [p4]</string>
     <string name="upgrading_description">This may take a moment</string>
     <string name="filter_my_tasks">My Tasks</string>
     <string name="filter_notifications">Notifications</string>
@@ -73,8 +73,8 @@
     <string name="add_account">Add account</string>
     <string name="add_platform_account">Add %1$s account</string>
     <string name="continue_without_sync">Continue without sync</string>
-    <string name="returning_user_import_backup">Import Tasks.org backup</string>
-    <string name="legal_disclosure">%1$s, you agree to the %2$s and %3$s. Tasks is open source software provided under the %4$s.</string>
+    <string name="returning_user_import_backup">Import to do [p4] backup</string>
+    <string name="legal_disclosure">%1$s, you agree to the %2$s and %3$s. to do [p4] is based on Tasks.org, open source software provided under the %4$s.</string>
     <string name="legal_disclosure_prefix_continuing">By continuing with any button below</string>
     <string name="terms_of_service_proper">Terms of Service</string>
     <string name="privacy_policy_proper">Privacy Policy</string>
@@ -288,7 +288,7 @@
     <string name="metadata_not_supported">This server doesn't support tag metadata sync</string>
     <string name="link_desktop">Link desktop app</string>
 
-    <string name="works_with_tasks">Works with Tasks.org</string>
+    <string name="works_with_tasks">Works with to do [p4]</string>
     <string name="works_with_tasks_description">Apps, sync services, and integrations</string>
     <string name="works_with_sync">Sync apps</string>
     <string name="works_with_servers">Self-hosting</string>
@@ -345,7 +345,7 @@
     <string name="qr_code">QR Code</string>
     <string name="error_create_link_failed">Failed to create link. Please check your internet connection and try again.</string>
     <string name="error_confirmation_failed">Failed to confirm link. The code may be invalid or expired.</string>
-    <string name="error_encryption_failed">Encryption failed. Check that Tasks.org can access your system keychain, then try again.</string>
+    <string name="error_encryption_failed">Encryption failed. Check that to do [p4] can access your system keychain, then try again.</string>
     <string name="error_network">Unable to connect. Please check your internet connection.</string>
     <string name="error_no_sponsorship">No sponsorship found</string>
     <string name="error_sponsorship_delay">New sponsorships might not be available immediately, try again in a few minutes.</string>
@@ -425,7 +425,7 @@
     <string name="blog_feed_none">None</string>
     <string name="blog_feed_announcements">Announcements only</string>
     <string name="blog_feed_all">All posts</string>
-    <string name="rate_tasks">Rate Tasks</string>
+    <string name="rate_tasks">Rate to do [p4]</string>
     <string name="documentation">Documentation</string>
     <string name="issue_tracker">Issue tracker</string>
     <string name="contact_developer">Contact developer</string>
@@ -435,14 +435,14 @@
     <string name="third_party_licenses">Third-party licenses</string>
     <string name="terms_of_service">Terms of service</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="send_anonymous_statistics">Improve Tasks</string>
-    <string name="send_anonymous_statistics_summary">Send anonymous usage statistics and crash reports to help improve Tasks. No personal data will be collected.</string>
-    <string name="license_summary">Tasks is libre open-source software, licensed under the GNU General Public License v3.0</string>
+    <string name="send_anonymous_statistics">Improve to do [p4]</string>
+    <string name="send_anonymous_statistics_summary">Send anonymous usage statistics and crash reports to help improve to do [p4]. No personal data will be collected.</string>
+    <string name="license_summary">to do [p4] is based on Tasks.org. It is libre open-source software, licensed under the GNU General Public License v3.0</string>
     <string name="support">Support</string>
     <string name="social">Social</string>
     <string name="open_source">Open source</string>
     <string name="legal">Legal</string>
-    <string name="restart_required">Restart Tasks for this change to take effect</string>
+    <string name="restart_required">Restart to do [p4] for this change to take effect</string>
     <string name="restart_now">Restart now</string>
     <string name="restart_later">Later</string>
     <string name="cannot_access_account">Cannot access account</string>
@@ -666,13 +666,13 @@
     <string name="persistent_notifications">Persistent notifications</string>
     <string name="persistent_notifications_description">Keep reminders until you complete or snooze the task</string>
     <string name="persistent_notifications_setup">Set up persistent notifications</string>
-    <string name="persistent_notifications_setup_summary">On Android 14 and later, Tasks needs an exemption to keep reminders from being swiped away</string>
+    <string name="persistent_notifications_setup_summary">On Android 14 and later, to do [p4] needs an exemption to keep reminders from being swiped away</string>
     <string name="wearable_notifications">Wearable notifications</string>
     <string name="wearable_notifications_summary">Display notifications on your wearable</string>
     <string name="bundle_notifications">Bundle notifications</string>
     <string name="bundle_notifications_summary">Combine multiple notifications into one</string>
     <string name="EPr_voiceRemindersEnabled_title">Voice reminders</string>
-    <string name="EPr_voiceRemindersEnabled_desc_enabled">Tasks will speak task names during task reminders</string>
+    <string name="EPr_voiceRemindersEnabled_desc_enabled">to do [p4] will speak task names during task reminders</string>
     <string name="more_settings">More settings</string>
     <string name="more_notification_settings_summary">Ringtone, vibrations, and more</string>
     <string name="default_reminder">All day tasks</string>

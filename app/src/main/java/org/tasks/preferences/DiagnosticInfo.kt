@@ -19,6 +19,7 @@ import org.tasks.filters.Filter
 import org.tasks.filters.PlaceFilter
 import org.tasks.filters.TagFilter
 import org.tasks.kmp.org.tasks.time.timePatternDiagnostics
+import org.tasks.p4.P4App
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -51,7 +52,7 @@ class DiagnosticInfo @Inject constructor(
     val debugInfo: String
         get() = """
             ----------
-            Tasks: ${BuildConfig.VERSION_NAME} (${BuildConfig.FLAVOR} build ${BuildConfig.VERSION_CODE})
+            ${P4App.LABEL} (${BuildConfig.FLAVOR} build ${BuildConfig.VERSION_CODE})
             Android: ${Build.VERSION.RELEASE} (${Build.DISPLAY})
             Locale: ${Locale.getDefault()}
             Timezone: ${java.util.TimeZone.getDefault().id}

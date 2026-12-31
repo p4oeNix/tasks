@@ -16,6 +16,7 @@ import org.tasks.backup.BackupConstants
 import org.tasks.googleapis.InvokerFactory
 import org.tasks.gtasks.GoogleAccountManager
 import org.tasks.injection.BaseWorker
+import org.tasks.p4.P4App
 import org.tasks.preferences.Preferences
 import timber.log.Timber
 import java.io.FileNotFoundException
@@ -49,7 +50,8 @@ class DriveUploader @AssistedInject constructor(
             localBroadcastManager.broadcastPreferenceRefresh()
             if (inputData.getBoolean(EXTRA_PURGE, false)) {
                 drive
-                        .getFilesByPrefix(folder.id, "auto.")
+                        .getFilesByPrefix(folder.id, "auto.", P4App.FILE_NAME)
+                        .filter { BackupConstants.isAutomatic(it.name) }
                         .drop(BackupWork.DAYS_TO_KEEP_BACKUP)
                         .forEach { drive.delete(it) }
             }

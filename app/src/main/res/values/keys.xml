@@ -6,7 +6,7 @@
 <resources>
   <string name="app_package">org.tasks</string>
   <string name="backup_api_key">AEdPqrEAAAAI49v5bBusi_bq1bgLBB1LIsepNV0eBrFkQrBZkw</string>
-  <string name="FSA_label">Tasks Shortcut</string>
+  <string name="FSA_label">to do [p4] Shortcut</string>
   <string name="caldav">CalDAV</string>
   <string name="etesync">EteSync</string>
   <string name="davx5">DAVx⁵</string>

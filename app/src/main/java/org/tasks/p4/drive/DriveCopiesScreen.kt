@@ -260,9 +260,13 @@ private fun Restoration(viewModel: DriveCopiesViewModel, list: CopyList) {
                     ) {
                         PreferenceRow(
                             title = viewModel.formatTime(copy.time),
-                            summary = stringResource(
-                                if (copy.automatic) R.string.p4_drive_kind_automatic else R.string.p4_drive_kind_manual
-                            ) + " · " + Formatter.formatShortFileSize(context, copy.size),
+                            summary = listOf(
+                                copy.app,
+                                stringResource(
+                                    if (copy.automatic) R.string.p4_drive_kind_automatic else R.string.p4_drive_kind_manual
+                                ),
+                                Formatter.formatShortFileSize(context, copy.size),
+                            ).filter { it.isNotEmpty() }.joinToString(" · "),
                             indent = false,
                             onClick = { chosen = copy },
                         )

@@ -10,6 +10,7 @@ import android.os.Bundle
 import org.json.JSONArray
 import org.json.JSONObject
 import org.tasks.gtasks.GoogleAccountManager
+import org.tasks.p4.P4App
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -29,6 +30,8 @@ data class RemoteCopy(
     val md5: String,
     val automatic: Boolean,
     val time: Long,
+    /** Name and version of the app that made the copy, or empty before to do [p4] 0.9. */
+    val app: String,
 ) {
     constructor(json: JSONObject) : this(
         id = json.getString("id"),
@@ -36,6 +39,7 @@ data class RemoteCopy(
         md5 = json.optString("md5Checksum"),
         automatic = json.optJSONObject("appProperties")?.optString("kind") == "auto",
         time = json.optJSONObject("appProperties")?.optLong("time") ?: 0L,
+        app = json.optJSONObject("appProperties")?.optString("app").orEmpty(),
     )
 }
 
@@ -68,7 +72,10 @@ class DriveClient(context: Context, accountName: String) {
             .put("parents", JSONArray().put(folder))
             .put(
                 "appProperties",
-                JSONObject().put("kind", if (automatic) "auto" else "manual").put("time", time.toString()),
+                JSONObject()
+                    .put("kind", if (automatic) "auto" else "manual")
+                    .put("time", time.toString())
+                    .put("app", P4App.LABEL),
             )
         val target = send("POST", "$API/upload/drive/v3/files?uploadType=resumable&fields=$FILE_FIELDS", metadata)
             .use { it.getHeaderField("Location") }

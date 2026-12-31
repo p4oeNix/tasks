@@ -32,6 +32,7 @@ import kotlinx.coroutines.withContext
 import org.tasks.R
 import org.tasks.backup.TasksJsonImporter
 import org.tasks.preferences.MainPreferences
+import org.tasks.p4.P4App
 import org.tasks.time.DateTimeUtils2.currentTimeMillis
 import timber.log.Timber
 import java.io.File
@@ -165,7 +166,7 @@ class DriveCopies @Inject constructor(
                 file = File.createTempFile("drive_copy_", ".zip", context.cacheDir)
                 val content = archive.write(file)
                 val drive = DriveClient(context, account)
-                val name = "to_do_p4_" + SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date(time)) + ".zip"
+                val name = P4App.FILE_PREFIX + "_backup_" + SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date(time)) + ".zip"
                 online {
                     drive.upload(file, name, automatic, time) { percent -> _state.update { it.copy(percent = percent) } }
                 }
@@ -311,7 +312,7 @@ class DriveCopies @Inject constructor(
 
     private fun notifySuccess(content: CopyArchive.Content, size: Long) {
         val resources = context.resources
-        var text = resources.getQuantityString(
+        var text = P4App.LABEL + ". " + resources.getQuantityString(
             R.plurals.p4_drive_success_text, content.tasks, content.tasks, Formatter.formatShortFileSize(context, size),
         )
         if (content.missingFiles > 0) {

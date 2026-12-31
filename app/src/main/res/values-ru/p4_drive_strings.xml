@@ -33,8 +33,8 @@
     <string name="p4_drive_loading">Ищу копии…</string>
     <string name="p4_drive_empty">На Google Drive пока нет копий</string>
     <string name="p4_drive_tap_to_retry">Нажмите, чтобы повторить</string>
-    <string name="p4_drive_kind_automatic">Автоматическая</string>
-    <string name="p4_drive_kind_manual">По кнопке</string>
+    <string name="p4_drive_kind_automatic">Бекап автоматический</string>
+    <string name="p4_drive_kind_manual">Бекап по кнопке</string>
     <string name="p4_drive_restore_question">Вернуть копию: %1$s?</string>
     <string name="p4_drive_restore_warning">Дела из копии добавятся к тем, что уже есть. Уже имеющиеся дела не меняются и не задваиваются. Настройки заменятся теми, что в копии.</string>
     <string name="p4_drive_restore_button">Вернуть</string>
