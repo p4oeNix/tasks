@@ -63,7 +63,6 @@ import androidx.fragment.compose.AndroidFragment
 import org.tasks.compose.settings.SettingsDestination
 import org.tasks.preferences.fragments.Advanced
 import org.tasks.preferences.fragments.Debug
-import org.tasks.preferences.fragments.HelpAndFeedback
 import org.tasks.preferences.fragments.NavigationDrawer
 import org.tasks.preferences.fragments.TaskDefaults
 import org.tasks.preferences.fragments.Notifications
@@ -275,7 +274,7 @@ class AndroidAppPlatform @Inject constructor(
         SettingsDestination.Notifications -> fragmentPane(Notifications::class.java)
         SettingsDestination.TaskDefaults -> fragmentPane(TaskDefaults::class.java)
         SettingsDestination.NavigationDrawer -> fragmentPane(NavigationDrawer::class.java)
-        SettingsDestination.HelpAndFeedback -> fragmentPane(HelpAndFeedback::class.java)
+        SettingsDestination.HelpAndFeedback -> fragmentPane(org.tasks.p4.about.AboutFragment::class.java)
         SettingsDestination.Debug -> fragmentPane(Debug::class.java)
         else -> null
     }

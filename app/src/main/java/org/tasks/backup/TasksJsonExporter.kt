@@ -27,10 +27,10 @@ import org.tasks.data.dao.DirtyDao
 import org.tasks.data.dao.TaskDao
 import org.tasks.data.dao.TaskListMetadataDao
 import org.tasks.data.dao.UserActivityDao
-import org.tasks.date.DateTimeUtils.newDateTime
 import org.tasks.extensions.Context.toast
 import org.tasks.files.FileHelper
 import org.tasks.jobs.WorkManager
+import org.tasks.p4.P4App
 import org.tasks.preferences.Preferences
 import org.tasks.time.DateTimeUtils2.currentTimeMillis
 import timber.log.Timber
@@ -118,6 +118,7 @@ class TasksJsonExporter @Inject constructor(
         val writer = os!!.bufferedWriter(Charsets.UTF_8)
         with (JsonWriter(writer)) {
             write("{")
+            write("app", P4App.LABEL)
             write("version", BuildConfig.VERSION_CODE)
             write("timestamp", currentTimeMillis())
             write("\"data\":{")
@@ -129,10 +130,15 @@ class TasksJsonExporter @Inject constructor(
     }
 
     @Throws(IOException::class)
-    internal suspend fun doTasksExport(os: OutputStream?, taskIds: List<Long>) = withContext(Dispatchers.IO) {
+    internal suspend fun doTasksExport(
+        os: OutputStream?,
+        taskIds: List<Long>,
+        includePreferences: Boolean = true,
+    ) = withContext(Dispatchers.IO) {
         val writer = os!!.bufferedWriter(Charsets.UTF_8)
         with (JsonWriter(writer)) {
             write("{")
+            write("app", P4App.LABEL)
             write("version", BuildConfig.VERSION_CODE)
             write("timestamp", currentTimeMillis())
             write("\"data\":{")
@@ -166,8 +172,8 @@ class TasksJsonExporter @Inject constructor(
             write("caldavAccounts", caldavDao.getAccounts())
             write("caldavCalendars", caldavDao.getCalendars())
             write("taskListMetadata", taskListMetadataDao.getAll())
-            write("taskAttachments", taskAttachmentDao.getAttachments())
-            writePreferences()
+            write("taskAttachments", taskAttachmentDao.getAttachments(), lastItem = !includePreferences)
+            if (includePreferences) writePreferences()
             write("}")
             write("}")
         }
@@ -196,7 +202,7 @@ class TasksJsonExporter @Inject constructor(
 
 
     private fun getFileName(type: ExportType): String =
-        BackupConstants.fileName(automatic = type == ExportType.EXPORT_TYPE_SERVICE, time = newDateTime())
+        BackupConstants.fileName(automatic = type == ExportType.EXPORT_TYPE_SERVICE, time = currentTimeMillis())
 
     enum class ExportType {
         EXPORT_TYPE_SERVICE, EXPORT_TYPE_MANUAL

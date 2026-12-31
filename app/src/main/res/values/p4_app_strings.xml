@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- p4 fork: name and version of the app -->
+<!-- p4 fork: name and version of the app, log and backup file -->
 <resources>
-    <string name="p4_about_summary">Based on Tasks.org by Alex Baker, GPL v3.0 license. Source code</string>
+    <string name="p4_about_version">Version and updates</string>
+    <string name="p4_about_summary">Based on Tasks.org by Alex Baker, GPL v3.0 license. Tap to open the source code</string>
+    <string name="p4_about_check">Check for updates</string>
+    <string name="p4_about_check_summary">The app also checks by itself when it opens</string>
+    <string name="p4_about_checking">Checking…</string>
+    <string name="p4_about_latest">You have the latest version</string>
+    <string name="p4_about_available">There is a new version</string>
+    <string name="p4_about_check_failed">Unable to check, try again later</string>
+    <string name="p4_log">Log</string>
+    <string name="p4_log_level">Logging level</string>
+    <string name="p4_log_off">Log is off</string>
+    <string name="p4_log_errors">Errors only</string>
+    <string name="p4_log_warnings">Errors and warnings</string>
+    <string name="p4_log_events">Events</string>
+    <string name="p4_log_all">Everything</string>
+    <string name="p4_log_save">Save the log</string>
+    <string name="p4_log_save_summary">Saved to the folder you choose. It has no passwords, e-mail addresses or texts of your tasks.</string>
+    <string name="p4_log_saved">Log saved: %1$s</string>
+    <string name="p4_log_clear">Clear the log</string>
+    <plurals name="p4_log_size">
+        <item quantity="one">%1$d line, about %2$s</item>
+        <item quantity="other">%1$d lines, about %2$s</item>
+    </plurals>
+    <string name="p4_file_not_saved">The file was not saved</string>
+    <string name="p4_copy_title">Settings backup</string>
+    <string name="p4_copy_export">Export</string>
+    <string name="p4_copy_export_summary">Save the settings and the tasks to a file.</string>
+    <string name="p4_copy_import">Import</string>
+    <string name="p4_copy_import_summary">Restore the settings and the tasks from a file.</string>
+    <string name="p4_copy_what">What to export</string>
+    <string name="p4_copy_tasks">Tasks, lists and tags (%1$d)</string>
+    <string name="p4_copy_settings">Settings of the app</string>
+    <string name="p4_copy_no_files">Files attached to tasks are not included. They are saved in the Google Drive backup.</string>
+    <string name="p4_copy_saved">Saved to %1$s</string>
+    <string name="p4_copy_question">Import the backup?</string>
+    <string name="p4_copy_adds_tasks">Tasks in the file: %1$d. New ones will be added, those you already have will not change.</string>
+    <string name="p4_copy_replaces_settings">The settings of the app will be replaced with those of the file.</string>
+    <string name="p4_copy_not_ours">This file is not a backup of this app. Nothing was changed.</string>
+    <string name="p4_copy_empty">There is nothing to import in this backup.</string>
+    <string name="p4_copy_automatic">Automatic backups on the phone</string>
 </resources>

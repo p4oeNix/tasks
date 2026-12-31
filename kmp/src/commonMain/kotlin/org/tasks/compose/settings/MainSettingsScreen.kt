@@ -1,5 +1,6 @@
 package org.tasks.compose.settings
 
+import org.tasks.p4.P4App
 import org.tasks.themes.TasksIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -258,6 +259,18 @@ fun SettingsCategories(
                 onClick = { onSettingsClick(SettingsDestination.Advanced) }
             )
         }
+    }
+
+    Spacer(modifier = Modifier.height(SettingsContentPadding))
+
+    // p4 fork: name, version and log
+    SettingsItemCard(modifier = Modifier.padding(horizontal = SettingsContentPadding)) {
+        PreferenceRow(
+            title = stringResource(Res.string.about),
+            summary = P4App.LABEL,
+            icon = TasksIcons.INFO,
+            onClick = { onSettingsClick(SettingsDestination.HelpAndFeedback) }
+        )
     }
 
     Spacer(modifier = Modifier.height(SettingsContentPadding))

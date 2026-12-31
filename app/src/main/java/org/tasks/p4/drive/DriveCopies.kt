@@ -37,9 +37,7 @@ import org.tasks.time.DateTimeUtils2.currentTimeMillis
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -166,7 +164,7 @@ class DriveCopies @Inject constructor(
                 file = File.createTempFile("drive_copy_", ".zip", context.cacheDir)
                 val content = archive.write(file)
                 val drive = DriveClient(context, account)
-                val name = P4App.FILE_PREFIX + "_backup_" + SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date(time)) + ".zip"
+                val name = P4App.fileName("backup-settings", time, "zip")
                 online {
                     drive.upload(file, name, automatic, time) { percent -> _state.update { it.copy(percent = percent) } }
                 }
@@ -183,6 +181,7 @@ class DriveCopies @Inject constructor(
                     // An older problem is solved.
                     NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
                 }
+                Timber.i("backup saved, automatic $automatic, tasks ${content.tasks}, bytes ${file.length()}")
                 removeOldCopies(drive)
                 null
             } catch (e: CancellationException) {

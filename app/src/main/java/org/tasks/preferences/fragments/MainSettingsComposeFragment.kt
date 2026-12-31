@@ -308,7 +308,7 @@ class MainSettingsComposeFragment : Fragment() {
             SettingsDestination.Widgets -> Widgets()
             SettingsDestination.Advanced -> Advanced()
             SettingsDestination.WorksWith -> WorksWith()
-            SettingsDestination.HelpAndFeedback -> HelpAndFeedback()
+            SettingsDestination.HelpAndFeedback -> org.tasks.p4.about.AboutFragment()
             SettingsDestination.Debug -> Debug()
             SettingsDestination.McpServer -> return
         }

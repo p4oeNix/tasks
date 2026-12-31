@@ -181,6 +181,7 @@ class TasksJsonImporter @Inject constructor(
         while (reader.hasNext()) {
             when (val name = reader.nextName()) {
                 "version" -> version = reader.nextInt().also { Timber.d("Backup version: $it") }
+                "app" -> Timber.d("Backup made by ${reader.nextString()}")
                 "timestamp" -> reader.nextLong().let { Timber.d("Backup timestamp: $it") }
                 "data" -> {
                     reader.beginObject()

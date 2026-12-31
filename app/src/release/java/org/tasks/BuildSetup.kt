@@ -5,19 +5,18 @@ import android.app.Application
 import android.util.Log
 import co.touchlab.kermit.Logger
 import co.touchlab.kermit.Severity
-import org.tasks.logging.FileLogger
 import org.tasks.logging.TimberLogWriter
 import org.tasks.logging.installKermitJulHandler
+import org.tasks.p4.log.P4Log
 import timber.log.Timber
 import javax.inject.Inject
 
 class BuildSetup @Inject constructor(
     private val context: Application,
-    private val fileLogger: FileLogger,
 ) {
     fun setup() {
         Timber.plant(ErrorReportingTree())
-        Timber.plant(fileLogger)
+        P4Log.start(context)
         Logger.mutableConfig.minSeverity = Severity.Debug
         Logger.mutableConfig.logWriterList = listOf(TimberLogWriter())
         installKermitJulHandler()

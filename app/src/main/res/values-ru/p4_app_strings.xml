@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- p4 fork: name and version of the app -->
+<!-- p4 fork: name and version of the app, log and backup file -->
 <resources>
-    <string name="p4_about_summary">На основе Tasks.org (автор Alex Baker), лицензия GPL v3.0. Исходный код</string>
+    <string name="p4_about_version">Версия и обновления</string>
+    <string name="p4_about_summary">На основе Tasks.org (автор Alex Baker), лицензия GPL v3.0. Нажмите, чтобы открыть исходный код</string>
+    <string name="p4_about_check">Проверить обновления</string>
+    <string name="p4_about_check_summary">При запуске приложение проверяет и само</string>
+    <string name="p4_about_checking">Проверяю…</string>
+    <string name="p4_about_latest">Установлена последняя версия</string>
+    <string name="p4_about_available">Есть новая версия</string>
+    <string name="p4_about_check_failed">Проверить не получилось, попробуйте позже</string>
+    <string name="p4_log">Лог</string>
+    <string name="p4_log_level">Уровень логирования</string>
+    <string name="p4_log_off">Лог выключен</string>
+    <string name="p4_log_errors">Только ошибки</string>
+    <string name="p4_log_warnings">Ошибки и предупреждения</string>
+    <string name="p4_log_events">События</string>
+    <string name="p4_log_all">Всё</string>
+    <string name="p4_log_save">Сохранить лог</string>
+    <string name="p4_log_save_summary">Сохраняется в выбранную папку. Паролей, почты и текстов дел в нём нет.</string>
+    <string name="p4_log_saved">Лог сохранён: %1$s</string>
+    <string name="p4_log_clear">Очистить лог</string>
+    <plurals name="p4_log_size">
+        <item quantity="one">%1$d строка, около %2$s</item>
+        <item quantity="few">%1$d строки, около %2$s</item>
+        <item quantity="many">%1$d строк, около %2$s</item>
+        <item quantity="other">%1$d строки, около %2$s</item>
+    </plurals>
+    <string name="p4_file_not_saved">Файл не сохранён</string>
+    <string name="p4_copy_title">Копия настроек</string>
+    <string name="p4_copy_export">Экспорт</string>
+    <string name="p4_copy_export_summary">Сохранить настройки и дела в файл.</string>
+    <string name="p4_copy_import">Импорт</string>
+    <string name="p4_copy_import_summary">Восстановить настройки и дела из файла.</string>
+    <string name="p4_copy_what">Что экспортировать</string>
+    <string name="p4_copy_tasks">Дела, списки и метки (%1$d)</string>
+    <string name="p4_copy_settings">Настройки приложения</string>
+    <string name="p4_copy_no_files">Файлы, вложенные в дела, сюда не попадают. Они сохраняются в бекапе на Google Drive.</string>
+    <string name="p4_copy_saved">Сохранено в %1$s</string>
+    <string name="p4_copy_question">Импорт резервной копии</string>
+    <string name="p4_copy_adds_tasks">Дел в файле: %1$d. Новые добавятся, уже имеющиеся не изменятся.</string>
+    <string name="p4_copy_replaces_settings">Настройки приложения заменятся теми, что в файле.</string>
+    <string name="p4_copy_not_ours">Файл не является резервной копией этого приложения. Ничего не изменилось.</string>
+    <string name="p4_copy_empty">В резервной копии нечего импортировать.</string>
+    <string name="p4_copy_automatic">Автоматические копии на телефоне</string>
 </resources>
