@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.tasks.BuildConfig
+import org.tasks.R
 import timber.log.Timber
 import java.io.File
 import java.net.HttpURLConnection
@@ -145,13 +147,13 @@ fun P4UpdateDialog(available: P4Update, onDismiss: () -> Unit) {
     val downloading = progress != null
     AlertDialog(
         onDismissRequest = { if (!downloading) onDismiss() },
-        title = { Text(text = "Доступна ${P4App.NAME} ${available.version}") },
+        title = { Text(text = stringResource(R.string.p4_update_title, "${P4App.NAME} ${available.version}")) },
         text = {
             Text(
                 text = when {
-                    error != null -> "Не удалось скачать обновление: $error"
-                    downloading -> "Скачиваю… $progress%"
-                    else -> "Сейчас установлена ${P4App.LABEL}. Скачать и установить новую?"
+                    error != null -> stringResource(R.string.p4_update_failed, error.orEmpty())
+                    downloading -> stringResource(R.string.p4_update_downloading, progress ?: 0)
+                    else -> stringResource(R.string.p4_update_question, P4App.LABEL)
                 }
             )
         },
@@ -175,12 +177,12 @@ fun P4UpdateDialog(available: P4Update, onDismiss: () -> Unit) {
                     }
                 },
             ) {
-                Text(text = if (error != null) "Повторить" else "Обновить")
+                Text(text = stringResource(if (error != null) R.string.p4_drive_retry else R.string.p4_update_install))
             }
         },
         dismissButton = {
             TextButton(enabled = !downloading, onClick = onDismiss) {
-                Text(text = "Позже")
+                Text(text = stringResource(R.string.p4_update_later))
             }
         },
     )

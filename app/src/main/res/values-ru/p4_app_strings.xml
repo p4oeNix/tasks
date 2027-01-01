@@ -45,4 +45,10 @@
     <string name="p4_copy_automatic">Автоматические копии на телефоне</string>
     <string name="p4_language">Язык</string>
     <string name="p4_language_system">Как в телефоне</string>
+    <string name="p4_update_title">Доступна %1$s</string>
+    <string name="p4_update_question">Сейчас установлена %1$s. Скачать и установить новую?</string>
+    <string name="p4_update_downloading">Скачиваю… %1$d%%</string>
+    <string name="p4_update_failed">Не удалось скачать обновление: %1$s</string>
+    <string name="p4_update_install">Обновить</string>
+    <string name="p4_update_later">Позже</string>
 </resources>

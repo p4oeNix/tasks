@@ -1,5 +1,6 @@
 import re, sys, html
 CUT = " ✂ Кандидат на удаление."
+CUT_EN = " ✂ Candidate for removal."
 H = {
 # main
 "preferences_look_and_feel": "Тема, цвет, значок приложения, язык и то, какой список открывается при запуске.",
@@ -12,6 +13,7 @@ H = {
 "backup_BPr_header": "Резервные копии задач: куда сохранять, сделать сейчас, восстановить из файла.",
 "widget_settings": "Виджеты и ярлыки на рабочий стол телефона.",
 "preferences_advanced": "Редкие технические настройки и полный сброс данных.",
+"about": "Название и версия приложения, проверка обновлений и Лог.",
 # look and feel
 "theme": "Светлая, тёмная или чёрная тема, либо как в системе.",
 "theme_dynamic": "Цвета приложения подстраиваются под обои телефона.",
@@ -119,6 +121,115 @@ H = {
 "reset_trusted_certificates": "Забыть сертификаты серверов синхронизации." + CUT,
 "EPr_delete_task_data": "Удалить все задачи и списки без возможности вернуть. Осторожно.",
 }
+# the same explanations for the English interface
+EN = {
+"preferences_look_and_feel": "Theme, color, app icon, language and the list that opens first.",
+"notifications": "Everything about reminders: sound, vibration, quiet hours, snoozing.",
+"task_defaults": "What a new task starts with: list, due date, reminder, repeat.",
+"task_list_options": "How the task list looks: font, spacing, what is shown on a task.",
+"EPr_edit_screen_options": "How the screen for creating and editing a task looks: its fields and their order.",
+"date_and_time": "Date format and the times behind the quick buttons: morning, afternoon, evening, night.",
+"navigation_drawer": "What to show in the side menu with the lists.",
+"backup_BPr_header": "Backups of your tasks: where to keep them, back up now, restore from a file.",
+"widget_settings": "Widgets and shortcuts for the home screen of the phone.",
+"preferences_advanced": "Rarely needed technical settings and a full reset of the data.",
+"about": "Name and version of the app, check for updates and the log.",
+"theme": "Light, dark or black theme, or the same as the system.",
+"theme_dynamic": "The colors of the app follow the wallpaper of the phone.",
+"color": "Main color of the app: header, buttons, selection.",
+"launcher_icon": "Icon of the app on the home screen.",
+"markdown": "Formatting with symbols: **bold**, *italic*, lists with a hyphen. Works in the title and description of a task." + CUT_EN,
+"open_last_viewed_list": "When the app starts, open the list you looked at last.",
+"widget_open_list": "Which list to open at the start if the setting above is off.",
+"language": "Language of the app.",
+"translations": "Link to the site where volunteers translate Tasks.org." + CUT_EN,
+"troubleshooting": "Link to the Tasks.org help in case reminders do not arrive." + CUT_EN,
+"disable_battery_optimizations": "Opens a system setting so that Android does not put the app to sleep. Without it reminders may be late.",
+"completion_sound": "A short sound when you mark a task as done.",
+"wearable_notifications": "Show reminders on a smart watch." + CUT_EN,
+"bundle_notifications": "Several reminders are collected into one group in the notification shade.",
+"EPr_voiceRemindersEnabled_title": "The title of the task is read aloud by a speech synthesizer. The same as Voice in SplenDO.",
+"more_settings": "Opens the system notification settings of this app: sound, vibration, lock screen.",
+"add_default_reminders": "Automatically add the default reminder to tasks that have a due date but no reminder.",
+"rmd_EPr_rmd_time_title": "When to remind about a task that has a date but no time.",
+"persistent_notifications_setup": "A reminder cannot be swiped away until you complete or snooze the task.",
+"swipe_to_snooze_description": "For how long a reminder is put off when you swipe it away.",
+"rmd_EPr_quiet_hours_start_title": "From this time reminders come without sound and vibration.",
+"rmd_EPr_quiet_hours_end_title": "Until this time the quiet hours last.",
+"enabled": "Turns on or off the function named in the heading of this block.",
+"google_tasks_add_to_top": "A new task goes to the top of the list, not to the end.",
+"default_list": "The list a new task goes to if you do not choose one.",
+"default_tags": "Tags that a new task gets automatically." + CUT_EN,
+"EPr_default_importance_title": "Priority of a new task." + CUT_EN,
+"default_start_date": "Default start date: the task is hidden from the list until then." + CUT_EN,
+"default_due_date": "Due date that a new task gets by itself: none, today, tomorrow and so on.",
+"default_calendar": "Calendar of the phone that gets an event for a new task." + CUT_EN,
+"EPr_default_reminders_title": "When to remind by default: when due, when overdue, or both.",
+"EPr_default_reminders_mode_title": "How a reminder rings: once, five times in a row, or nonstop until you react.",
+"default_recurrence": "Repeat that a new task gets by itself: none, every day, every week and so on.",
+"repeats_from": "What the next repeat is counted from: the due date or the moment you completed the task.",
+"default_location": "Place that is attached to a new task." + CUT_EN,
+"EPr_default_location_reminder_title": "Remind when you arrive at a place or when you leave it." + CUT_EN,
+"location_update_interval_title": "How often the app checks the location in the background for reminders by place." + CUT_EN,
+"font_size": "Size of the text in the task list.",
+"row_spacing": "Distance between tasks in the list.",
+"EPr_fullTask_title": "Show a long title in several lines instead of cutting it to one.",
+"show_description": "Show the beginning of the description under the title.",
+"show_full_description": "Show the whole description, not just the first lines.",
+"linkify": "Make links, phone numbers and e-mail addresses in the text tappable.",
+"per_list_sort_title": "Each list has its own sorting instead of one for the whole app.",
+"chip_appearance": "How the chips on a task look: text with an icon, only text or only an icon.",
+"subtasks": "Show a chip with the number of subtasks." + CUT_EN,
+"start_date": "Show a chip with the start date." + CUT_EN,
+"places": "Show a chip with the place." + CUT_EN,
+"lists": "Show a chip with the name of the list, like in the corner of a card in SplenDO.",
+"tags": "Show chips with the tags." + CUT_EN,
+"customize_edit_screen": "Which fields the task screen has and in what order: due date, repeat, list, description and others. Hide here what you do not need.",
+"back_button_saves_task": "The Back button saves the changes. If this is off, it discards them.",
+"multiline_title": "Enter in the title starts a new line instead of saving the task.",
+"EPr_show_task_edit_comments": "Show comments at the bottom of the task screen." + CUT_EN,
+"show_edit_screen_without_unlock": "Open a task from a notification over the lock screen, without unlocking the phone.",
+"always_display_full_date": "Write the full date, such as December 29, not \"tomorrow\".",
+"date_shortcut_morning": "The time behind the Morning button when you choose a due date.",
+"date_shortcut_afternoon": "The time behind the Afternoon button when you choose a due date.",
+"date_shortcut_evening": "The time behind the Evening button when you choose a due date.",
+"date_shortcut_night": "The time behind the Night button when you choose a due date.",
+"auto_dismiss_datetime_list": "In the task list the date window closes right after you choose, without the OK button.",
+"auto_dismiss_datetime_edit": "On the task screen the date window closes right after you choose, without the OK button.",
+"auto_dismiss_datetime_widget": "In the widget the date window closes right after you choose, without the OK button.",
+"customize_drawer": "Order and visibility of the items in the side menu.",
+"today": "Show a separate Today item in the menu with the tasks for today.",
+"filter_recently_modified": "Show an item with recently changed tasks in the menu." + CUT_EN,
+"hide_unused_tags": "Do not show tags without tasks in the menu." + CUT_EN,
+"hide_unused_places": "Do not show places without tasks in the menu." + CUT_EN,
+"documentation": "Link to the Tasks.org help for this section." + CUT_EN,
+"backup_directory": "Folder on the phone where the backup files are kept.",
+"backup_BAc_export": "Save all tasks to a backup file right now.",
+"backup_BAc_import": "Load tasks from a backup file.",
+"automatic_backups": "The app saves a copy of the tasks every day by itself.",
+"account": "Google account whose Drive gets the backups.",
+"device_settings": "Android system backup: a copy goes to Google together with the data of the phone.",
+"backups_ignore_warnings": "Do not warn that there has been no backup for a long time.",
+"p4_drive_title": "A copy of all tasks and settings on your Google Drive: by button and automatically.",
+"p4_drive_connect": "Saves tasks and settings to your Google Drive so that they are not lost together with the phone. The app sees only its own files there.",
+"p4_drive_now": "Makes a backup right away. Success is reported only after the file on Google Drive is compared with the file on the phone. The app never deletes backups made with this button.",
+"p4_drive_auto": "The app makes backups by itself, at about 3 a.m. Without Internet it waits for a connection. The last 30 automatic backups are kept, older ones go to the trash of Google Drive.",
+"p4_drive_frequency": "How many days pass between automatic backups.",
+"p4_drive_report": "Shows a silent notification after each successful automatic backup. If a backup fails, the app tells you in any case.",
+"p4_drive_restore": "Brings back tasks and settings from a backup on Google Drive. Useful on a new phone. Tasks that are already in the app are not changed or doubled.",
+"p4_drive_account": "Google account that keeps the backups. If you disconnect it, the backups stay on Google Drive.",
+"add_shortcut_to_home_screen": "Icon on the home screen that opens a new task or a chosen list.",
+"add_widget_to_home_screen": "Widget with the task list on the home screen.",
+"astrid_sort_order": "Old way of sorting by dragging, left from the ancestor of the app." + CUT_EN,
+"attachment_directory": "Folder for the files attached to tasks." + CUT_EN,
+"EPr_cal_end_or_start_at_due_time": "The calendar event starts or ends at the due time of the task." + CUT_EN,
+"EPr_manage_delete_completed_gcal": "Remove events of completed tasks from the calendar." + CUT_EN,
+"EPr_manage_delete_all_gcal": "Remove all events created by tasks from the calendar." + CUT_EN,
+"list": "The list that the setting of this block is about.",
+"EPr_reset_preferences": "Return all settings to the initial ones. Tasks are not deleted.",
+"reset_trusted_certificates": "Forget the certificates of sync servers." + CUT_EN,
+"EPr_delete_task_data": "Delete all tasks and lists forever. Be careful.",
+}
 def load(p):
     try: s=open(p,encoding='utf8').read()
     except FileNotFoundError: return {}
@@ -127,19 +238,27 @@ def un(t):
     t=html.unescape(t.strip())
     if len(t)>1 and t[0]=='"' and t[-1]=='"': t=t[1:-1]
     return t.replace("\\'", "'").replace('\\"','"').replace("\\n","\n").replace("\\@","@").replace("\\?","?")
-srcs=[load(p) for p in ('kmp/src/commonMain/composeResources/values/strings.xml','kmp/src/commonMain/composeResources/values-ru/strings.xml','app/src/main/res/values/strings.xml','app/src/main/res/values-ru/strings.xml','app/src/main/res/values/p4_drive_strings.xml','app/src/main/res/values-ru/p4_drive_strings.xml')]
+KMP='kmp/src/commonMain/composeResources/%s/strings.xml'
+APP='app/src/main/res/%s/strings.xml'
+P4='app/src/main/res/%s/p4_drive_strings.xml'
 want=set(open('p4tools/keys.txt').read().split())
-missing=want-set(H); print("no help for:",sorted(missing))
-out={}
-for k,v in H.items():
-    titles={un(s[k]) for s in srcs if k in s}
-    if not titles: print("no title for",k)
-    for t in titles:
-        if t in out and out[t]!=v: print("collision",repr(t),k)
-        out.setdefault(t,v)
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"').replace('$','\\$').replace('\n','\\n')+'"'
-lines=["package org.tasks.compose.settings","","// p4 fork: explanations shown by the \"?\" button next to a setting.","// Generated by p4tools/gen_help.py, keyed by the row title as displayed (English and Russian).","internal val settingsHelp: Map<String, String> = mapOf("]
-for t,v in sorted(out.items()): lines.append(f"    {q(t)} to {q(v)},")
-lines.append(")"); lines.append("")
+def table(name, values, texts):
+    srcs=[load(p%values) for p in (KMP,APP,P4)]
+    print(values,"no help for:",sorted(want-set(texts)))
+    out={}
+    for k,v in texts.items():
+        titles={un(s[k]) for s in srcs if k in s}
+        # a title without a translation is displayed in English
+        if not titles: titles={un(s[k]) for s in (load(p%'values') for p in (KMP,APP,P4)) if k in s}
+        if not titles: print("no title for",k)
+        for t in titles:
+            if t in out and out[t]!=v: print("collision",repr(t),k)
+            out.setdefault(t,v)
+    print(len(out),"entries")
+    return [f"private val {name}: Map<String, String> = mapOf("]+[f"    {q(t)} to {q(v)}," for t,v in sorted(out.items())]+[")",""]
+lines=["package org.tasks.compose.settings","","// p4 fork: explanations shown by the \"?\" button next to a setting.","// Generated by p4tools/gen_help.py, keyed by the row title as displayed.",
+"","/** [language] is the language of the strings on the screen: ru or en. */",
+"internal fun settingsHelp(title: String, language: String): String? =","    (if (language == \"ru\") russian else english)[title]",""]
+lines+=table("russian","values-ru",H)+table("english","values",EN)
 open('kmp/src/commonMain/kotlin/org/tasks/compose/settings/SettingsHelp.kt','w',encoding='utf8').write("\n".join(lines))
-print(len(out),"entries")
