@@ -9,6 +9,7 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.os.LocaleListCompat
@@ -37,6 +38,7 @@ import org.tasks.themes.LauncherIcons
 import org.tasks.themes.Theme
 import org.tasks.themes.ThemeBase
 import tasks.kmp.generated.resources.Res
+import tasks.kmp.generated.resources.preferences_look_and_feel
 import tasks.kmp.generated.resources.url_translations
 import org.tasks.themes.ThemeBase.EXTRA_THEME_OVERRIDE
 import javax.inject.Inject
@@ -112,6 +114,11 @@ class LookAndFeel : Fragment() {
         savedInstanceState: android.os.Bundle?
     ) = content {
         SettingsTheme(theme) {
+            // the title was written before the language was changed on this very screen
+            val title = stringResource(Res.string.preferences_look_and_feel)
+            LaunchedEffect(title) {
+                (activity as? BasePreferences)?.toolbar?.title = title
+            }
             val translationsUrl = stringResource(Res.string.url_translations)
             LookAndFeelScreen(
                 themeName = baseThemeName(viewModel.themeIndex),

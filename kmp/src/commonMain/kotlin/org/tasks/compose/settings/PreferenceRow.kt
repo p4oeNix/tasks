@@ -37,7 +37,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.tasks.themes.WarningColor
+import tasks.kmp.generated.resources.Res
+import tasks.kmp.generated.resources.p4_help_close
+import tasks.kmp.generated.resources.p4_help_language
 
 @Composable
 fun PreferenceRow(
@@ -128,7 +132,7 @@ fun PreferenceRow(
         }
 
         // p4 fork: "?" button explaining the setting
-        val help = settingsHelp[title]
+        val help = settingsHelp(title, stringResource(Res.string.p4_help_language))
         if (help != null) {
             var showHelp by remember { mutableStateOf(false) }
             Box(
@@ -154,7 +158,7 @@ fun PreferenceRow(
                     text = { Text(text = help) },
                     confirmButton = {
                         TextButton(onClick = { showHelp = false }) {
-                            Text(text = "Понятно")
+                            Text(text = stringResource(Res.string.p4_help_close))
                         }
                     },
                 )

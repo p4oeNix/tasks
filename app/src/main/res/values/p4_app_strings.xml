@@ -43,4 +43,10 @@
     <string name="p4_copy_automatic">Automatic backups on the phone</string>
     <string name="p4_language">Language</string>
     <string name="p4_language_system">Same as the phone</string>
+    <string name="p4_update_title">%1$s is available</string>
+    <string name="p4_update_question">%1$s is installed now. Download and install the new one?</string>
+    <string name="p4_update_downloading">Downloading… %1$d%%</string>
+    <string name="p4_update_failed">Could not download the update: %1$s</string>
+    <string name="p4_update_install">Update</string>
+    <string name="p4_update_later">Later</string>
 </resources>
