@@ -1,5 +1,6 @@
 name: Bell check on emulator
 on:
+  workflow_dispatch:
   push:
     branches: [bell-check]
 permissions:
