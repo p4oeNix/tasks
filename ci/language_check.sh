@@ -46,12 +46,27 @@ phone(){ adb shell "setprop persist.sys.locale $1; stop; sleep 3; start"; sleep 
 words(){ dump _t; echo "-- $1"; grep -oE 'text="(Мои задачи|My Tasks|Внешний вид|Look and feel|Язык|Language|Как в телефоне|Same as the phone|Русский|English)[^"]*"' $O/_t.xml | sort -u | tr '\n' ' '; echo; }
 language(){ settings; find_tap 'text="(Внешний вид|Look and feel)"'; sleep 2; find_tap 'text="(Язык|Language)"'; shot $1_choice; tap "text=\"$2\""; sleep 4; shot $1_chosen; words "chose $2"; back; sleep 1; shot $1_back; adb shell am force-stop $P; open_app; sleep 7; words "$2, opened again"; }
 look(){ settings; find_tap 'text="(Внешний вид|Look and feel)"'; sleep 2; shot $1; words "$1"; }
-now(){ echo "$1: $(adb shell cmd locale get-app-locales $P)"; }
-echo "##### dialog closes, choice survives an update"
-phone en-US; adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; words "first start"
-language 10 'Русский'; now chosen; adb install -r fake/*.apk; now "after an update"; open_app; sleep 10; words "after an update"; look 11_after_update
-language 12 'English'; language 13 'Как в телефоне'
-echo "##### from 0.9"
-adb uninstall $P; adb install old/to-do-p4-0.9.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; open_app; sleep 15; now "0.9"; words "0.9"; adb install -r fake/*.apk; now "updated from 0.9"; open_app; sleep 10; words "updated from 0.9"
+text(){ dump _t; echo "-- $1"; grep -oE 'text="[^"]{2,}"' $O/_t.xml | head -30; grep -c . $O/_t.xml >/dev/null; python3 - <<'PY'
+import re
+s=open('shots/_t.xml').read(); print('cyrillic:', re.findall(r'(?:text|content-desc)="([^"]*[А-Яа-я][^"]*)"', s))
+PY
+}
+help(){ tap 'text="\?"'; shot $1; text "$1"; back; }
+echo "##### English"
+phone en-US; adb install fake/*.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+open_app; sleep 15
+adb shell am force-stop $P; settings; down; find_tap 'text="About"'; sleep 2; text about; back; help 04_help_about_en
+settings; find_tap 'text="Look and feel"'; sleep 2; help 05_help_look_en
+settings; find_tap 'text="Task list options"'; sleep 2; help 06_help_list_en; down; text "list options"
+settings; find_tap 'text="Notifications"'; sleep 2; help 07_help_notifications_en
+echo "##### title follows the language"
+language 08 'Русский'; settings; find_tap 'text="Внешний вид"'; sleep 2; help 09_help_look_ru
+mode update; adb shell am force-stop $P; open_app; sleep 10; shot 10_update_ru; text "update window, Russian"; mode ok
+adb shell am force-stop $P; language 11 'English'
+echo "##### update inside the app"
+mode update; adb shell am force-stop $P; open_app; sleep 10; shot 01_update_en; text "update window"; tap 'text="Update"'; sleep 1; adb exec-out screencap -p > $O/02_downloading.png; sleep 12; shot 03_android; text "Android asks"
+if tap 'text="(Settings|SETTINGS)"'; then sleep 3; shot 04_allow; tap 'text="Allow from this source"'; sleep 2; back; sleep 2; shot 05_install; text "after allowing"; fi
+tap 'text="(Update|UPDATE|Install|INSTALL)"'; sleep 25; shot 06_installed; text "installed"; adb shell dumpsys package $P | grep versionName
+open_app; sleep 10; text "opened after the update"
 adb logcat -d | grep -E "FATAL|E AndroidRuntime" -A12 | head -60
 rm -f $O/_*.xml _p.xml

@@ -1,4 +1,5 @@
 """Minimal Google Drive for the emulator check. Never part of the app."""
+import glob
 import hashlib, json, re, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -33,8 +34,9 @@ class H(BaseHTTPRequestHandler):
             kind = lambda k: sum(f['appProperties']['kind'] == k for f in live)
             return self.out({'mode': state['mode'], 'auto': kind('auto'), 'manual': kind('manual'), 'trashed': sum(f['trashed'] for f in files.values()), 'folders': sum(f['mimeType'] == FOLDER for f in files.values())})
         if u.path == '/names': return self.out([f['name'] for f in files.values() if not f['trashed']])
+        if u.path == '/apk': return self.out(open(glob.glob('next/*.apk')[0], 'rb').read())
         if u.path == '/releases':
-            return self.out([{'tag_name': 'p4-0.10', 'assets': [{'name': 'to-do-p4-0.10.apk', 'browser_download_url': 'http://10.0.2.2:8099/apk'}]}] if state['mode'] == 'update' else [])
+            return self.out([{'tag_name': 'p4-0.12', 'assets': [{'name': 'to-do-p4-0.12.apk', 'browser_download_url': 'http://10.0.2.2:8099/apk'}]}] if state['mode'] == 'update' else [])
         if u.path == '/drive/v3/files':
             s = q['q'][0]; r = [f for f in files.values() if not f['trashed']]
             p = re.search(r"'(\w+)' in parents", s)

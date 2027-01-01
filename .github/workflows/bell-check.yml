@@ -12,11 +12,16 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-gradle
       - run: |
-          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.10/' version.properties
-          sed -i 's/^VERSION_CODE=.*/VERSION_CODE=151624/' version.properties
+          sed -i 's/^VERSION_NAME=.*/VERSION_NAME=0.11/' version.properties
+          sed -i 's/^VERSION_CODE=.*/VERSION_CODE=151626/' version.properties
           mkdir fake old
-          curl -sfL -o old/to-do-p4-0.9.apk https://github.com/p4oeNix/tasks/releases/download/p4-0.9/to-do-p4-0.9.apk
+          curl -sfL -o old/to-do-p4-0.10.apk https://github.com/p4oeNix/tasks/releases/download/p4-0.10/to-do-p4-0.10.apk
           python3 ci/use_fake_drive.py
+          mkdir next
+          sed -i 's/=0.11$/=0.12/; s/151626/151628/' version.properties
+          ./gradlew :app:assembleGenericDebug
+          cp app/build/outputs/apk/generic/debug/*.apk next/
+          sed -i 's/=0.12$/=0.11/; s/151628/151626/' version.properties
           ./gradlew :app:assembleGenericDebug
           cp app/build/outputs/apk/generic/debug/*.apk fake/
           (nohup python3 ci/fake_drive.py > fake.log 2>&1 &)
